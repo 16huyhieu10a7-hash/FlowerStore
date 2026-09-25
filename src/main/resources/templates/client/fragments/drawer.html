@@ -13,14 +13,10 @@
       </div>
       <ul class="drawer-nav">
         <li><a th:href="@{/}">🌿 Trang Chủ</a></li>
-        <li><a th:href="@{/products}">🎂 Hoa Sinh Nhật</a></li>
-        <li><a th:href="@{/products}">🎉 Hoa Khai Trương</a></li>
-        <li><a th:href="@{/products}">💐 Bó Hoa Tươi</a></li>
-        <li><a th:href="@{/products}">🧺 Giỏ Hoa Sang Trọng</a></li>
-        <li><a th:href="@{/products}">📦 Hộp Hoa Mica</a></li>
-        <li><a th:href="@{/products}">🏛️ Kệ Hoa Sự Kiện</a></li>
-        <li><a th:href="@{/products}">📖 Cẩm Nang Hoa</a></li>
-        <li style="border-top: 1px solid #E8ECE6; padding-top: 14px; margin-top: 14px;"><a th:href="@{/cart}">🛒 Giỏ Hàng (2)</a></li>
+        <li th:each="cat : ${globalCategories}">
+          <a th:href="@{/products(category=${cat.slug})}" th:text="'🌸 ' + ${cat.name}">🌸 Bó Hoa Tươi</a>
+        </li>
+        <li style="border-top: 1px solid #E8ECE6; padding-top: 14px; margin-top: 14px;"><a th:href="@{/cart}">🛒 Giỏ Hàng</a></li>
         <li><a th:href="@{/login}">👤 Đăng Nhập / Đăng Ký</a></li>
         <li><a th:href="@{/admin/dashboard}">🛡️ Quản Trị Hệ Thống</a></li>
       </ul>

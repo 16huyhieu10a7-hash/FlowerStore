@@ -114,4 +114,39 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
   });
+
+  // 5. Horizontal Scrollable Nav (W3Schools Style)
+  const navWrap = document.getElementById('navScrollWrap');
+  const btnLeft = document.getElementById('navScrollLeft');
+  const btnRight = document.getElementById('navScrollRight');
+
+  if (navWrap && btnLeft && btnRight) {
+    function updateNavScrollButtons() {
+      const scrollLeft = navWrap.scrollLeft;
+      const maxScroll = navWrap.scrollWidth - navWrap.clientWidth;
+
+      if (maxScroll > 5) {
+        btnLeft.style.display = scrollLeft > 10 ? 'flex' : 'none';
+        btnRight.style.display = scrollLeft < maxScroll - 10 ? 'flex' : 'none';
+      } else {
+        btnLeft.style.display = 'none';
+        btnRight.style.display = 'none';
+      }
+    }
+
+    btnLeft.addEventListener('click', function () {
+      navWrap.scrollBy({ left: -220, behavior: 'smooth' });
+    });
+
+    btnRight.addEventListener('click', function () {
+      navWrap.scrollBy({ left: 220, behavior: 'smooth' });
+    });
+
+    navWrap.addEventListener('scroll', updateNavScrollButtons);
+    window.addEventListener('resize', updateNavScrollButtons);
+
+    // Check after fonts/layout settle
+    updateNavScrollButtons();
+    setTimeout(updateNavScrollButtons, 300);
+  }
 });

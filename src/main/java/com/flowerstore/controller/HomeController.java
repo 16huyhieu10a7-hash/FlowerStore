@@ -1,5 +1,7 @@
 package com.flowerstore.controller;
 
+import com.flowerstore.service.ProductService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -7,10 +9,14 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
+@RequiredArgsConstructor
 public class HomeController {
+
+    private final ProductService productService;
 
     @GetMapping({"/", "/index", "/home"})
     public String index(Model model) {
+        model.addAttribute("featuredProducts", productService.findAll(0, 8).getContent());
         return "client/index";
     }
 

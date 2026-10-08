@@ -90,30 +90,6 @@ document.addEventListener('DOMContentLoaded', function () {
     startSlideShow();
   }
 
-  // 4. Product Category Filter Tabs (UI Only)
-  const filterTabs = document.querySelectorAll('.filter-tab');
-  const productCards = document.querySelectorAll('.product-card');
-
-  filterTabs.forEach(tab => {
-    tab.addEventListener('click', function () {
-      filterTabs.forEach(t => t.classList.remove('active'));
-      this.classList.add('active');
-
-      const targetCategory = this.getAttribute('data-filter');
-      productCards.forEach(card => {
-        if (!targetCategory || targetCategory === 'all') {
-          card.style.display = 'flex';
-        } else {
-          const cardCategory = card.getAttribute('data-category');
-          if (cardCategory && cardCategory.includes(targetCategory)) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
-        }
-      });
-    });
-  });
 
   // 5. Horizontal Scrollable Nav (W3Schools Style)
   const navWrap = document.getElementById('navScrollWrap');

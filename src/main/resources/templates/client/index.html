@@ -21,8 +21,8 @@
               <h1 class="hero-title">Bó Hoa Tulip Trắng Tối Giản</h1>
               <p class="hero-desc">Tuyệt tác hoa Tulip nhập khẩu Hà Lan phối cùng giấy gói lụa thanh lịch, món quà thuần khiết cho người phụ nữ bạn trân quý.</p>
               <div class="hero-actions">
-                <a th:href="@{/product-detail}" href="/product-detail" class="btn btn-primary">Khám Phá Mẫu Hoa</a>
-                <a th:href="@{/products}" href="/products" class="btn btn-outline">Xem Bộ Sưu Tập</a>
+                <a th:href="@{/products(category='bo-hoa-tulip')}" class="btn btn-primary">Khám Phá Mẫu Hoa</a>
+                <a th:href="@{/products}" class="btn btn-outline">Xem Bộ Sưu Tập</a>
               </div>
             </div>
             <div class="hero-image-wrap">
@@ -39,8 +39,8 @@
               <h2 class="hero-title">Hoa Hồng Sophia Kem Dâu</h2>
               <p class="hero-desc">Sự hòa quyện giữa những đóa hồng kem dâu ngọt ngào, cúc tana mộc mạc và lá bạc nhập khẩu mang lại cảm giác dịu dàng tinh khôi.</p>
               <div class="hero-actions">
-                <a th:href="@{/product-detail}" href="/product-detail" class="btn btn-primary">Đặt Ngay Hôm Nay</a>
-                <a th:href="@{/products}" href="/products" class="btn btn-outline">Bộ Sưu Tập Bó Hoa</a>
+                <a th:href="@{/products(category='bo-hoa-hong')}" class="btn btn-primary">Đặt Ngay Hôm Nay</a>
+                <a th:href="@{/products(category='bo-hoa-tuoi')}" class="btn btn-outline">Bộ Sưu Tập Bó Hoa</a>
               </div>
             </div>
             <div class="hero-image-wrap">
@@ -57,8 +57,8 @@
               <h2 class="hero-title">Hộp Hoa Mica Trong Suốt</h2>
               <p class="hero-desc">Xu hướng hoa tươi hiện đại bảo quản trong hộp mica cao cấp, sang trọng, giữ trọn độ tươi lâu và vẻ đẹp thẩm mỹ nghệ thuật.</p>
               <div class="hero-actions">
-                <a th:href="@{/products}" href="/products" class="btn btn-primary">Xem Hộp Mica Box</a>
-                <a th:href="@{/products}" href="/products" class="btn btn-outline">Hoa Thiết Kế</a>
+                <a th:href="@{/products(category='gio-hoa-tuoi')}" class="btn btn-primary">Xem Hộp Mica Box</a>
+                <a th:href="@{/products}" class="btn btn-outline">Hoa Thiết Kế</a>
               </div>
             </div>
             <div class="hero-image-wrap">
@@ -88,7 +88,7 @@
 
       <div class="occasions-grid">
         <!-- Occasion 1: Sinh nhật -->
-        <a th:href="@{/products}" href="/products" class="occasion-card">
+        <a th:href="@{/products(category='hoa-sinh-nhat')}" class="occasion-card">
           <div class="occasion-thumb">
             <img src="https://images.unsplash.com/photo-1562690868-60bbe7293e94?q=80&w=500&auto=format&fit=crop" alt="Hoa sinh nhật">
           </div>
@@ -96,7 +96,7 @@
         </a>
 
         <!-- Occasion 2: Khai trương -->
-        <a th:href="@{/products}" href="/products" class="occasion-card">
+        <a th:href="@{/products(category='hoa-khai-truong')}" class="occasion-card">
           <div class="occasion-thumb">
             <img src="https://images.unsplash.com/photo-1597848212624-a19eb35e2651?q=80&w=500&auto=format&fit=crop" alt="Hoa khai trương">
           </div>
@@ -104,7 +104,7 @@
         </a>
 
         <!-- Occasion 3: Tình yêu / Kỷ niệm -->
-        <a th:href="@{/products}" href="/products" class="occasion-card">
+        <a th:href="@{/products(category='hoa-cam-tay-co-dau')}" class="occasion-card">
           <div class="occasion-thumb">
             <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=500&auto=format&fit=crop" alt="Hoa tình yêu kỷ niệm">
           </div>
@@ -112,7 +112,7 @@
         </a>
 
         <!-- Occasion 4: Tốt nghiệp -->
-        <a th:href="@{/products}" href="/products" class="occasion-card">
+        <a th:href="@{/products(category='bo-hoa-huong-duong')}" class="occasion-card">
           <div class="occasion-thumb">
             <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?q=80&w=500&auto=format&fit=crop" alt="Hoa tốt nghiệp">
           </div>
@@ -120,7 +120,7 @@
         </a>
 
         <!-- Occasion 5: Cảm ơn / Chúc mừng -->
-        <a th:href="@{/products}" href="/products" class="occasion-card">
+        <a th:href="@{/products(category='bo-hoa-tuoi')}" class="occasion-card">
           <div class="occasion-thumb">
             <img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?q=80&w=500&auto=format&fit=crop" alt="Hoa chúc mừng cảm ơn">
           </div>
@@ -128,7 +128,7 @@
         </a>
 
         <!-- Occasion 6: Chia buồn -->
-        <a th:href="@{/products}" href="/products" class="occasion-card">
+        <a th:href="@{/products(category='hoa-chia-buon')}" class="occasion-card">
           <div class="occasion-thumb">
             <img src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?q=80&w=500&auto=format&fit=crop" alt="Hoa chia buồn">
           </div>
@@ -146,221 +146,37 @@
         <h2 class="section-title">Mẫu Hoa Nổi Bật</h2>
       </div>
 
-      <!-- Filter Tabs (UI Only) -->
-      <div class="filter-tabs">
-        <button class="filter-tab active" data-filter="all">Tất Cả Mẫu Hoa</button>
-        <button class="filter-tab" data-filter="hot">Bán Chạy Nhất</button>
-        <button class="filter-tab" data-filter="budget">Bó Hoa Dưới 500k</button>
-        <button class="filter-tab" data-filter="opening">Hoa Khai Trương</button>
-        <button class="filter-tab" data-filter="mica">Hộp Hoa Mica</button>
-      </div>
-
-      <!-- Product Grid (8 mẫu hoa tiêu biểu) -->
+      <!-- Product Grid (Đổ động từ Database) -->
       <div class="product-grid">
-
-        <!-- Sản phẩm 1 -->
-        <div class="product-card" data-category="hot budget">
+        <div th:each="p : ${featuredProducts}" class="product-card">
           <div class="product-thumb">
-            <div class="badge-stack">
-              <span class="badge badge-sale">-13%</span>
-              <span class="badge badge-express">Giao 60p</span>
+            <div class="badge-stack" th:if="${p.badgeTag != null and !p.badgeTag.isBlank()}">
+              <span class="badge"
+                    th:classappend="${p.badgeTag == 'Sale' ? 'badge-sale' : (p.badgeTag == 'Hot' ? 'badge-hot' : 'badge-new')}"
+                    th:text="${p.badgeTag}">HOT</span>
             </div>
-            <a th:href="@{/product-detail}" href="/product-detail">
-              <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=600&auto=format&fit=crop" alt="Bó Hoa Tulip White July">
+            <a th:href="@{/products/{id}(id=${p.id})}">
+              <img th:src="${p.imageUrl}" th:alt="${p.name}">
             </a>
           </div>
           <div class="product-body">
-            <span class="product-category">Bó Hoa Tươi</span>
-            <h3 class="product-title"><a th:href="@{/product-detail}" href="/product-detail">Bó Hoa Tulip White July - Trắng Tinh Khôi</a></h3>
+            <span class="product-category" th:text="${p.category != null ? p.category.name : 'Hoa Tươi'}">Bó Hoa Tươi</span>
+            <h3 class="product-title">
+              <a th:href="@{/products/{id}(id=${p.id})}" th:text="${p.name}">Tên Mẫu Hoa</a>
+            </h3>
             <div class="product-price-row">
-              <span class="price-current">650.000₫</span>
-              <span class="price-old">750.000₫</span>
+              <span class="price-current" th:text="${#numbers.formatDecimal(p.price, 0, 'POINT', 0, 'COMMA')} + '₫'">650.000₫</span>
+              <span th:if="${p.oldPrice != null}" class="price-old"
+                    th:text="${#numbers.formatDecimal(p.oldPrice, 0, 'POINT', 0, 'COMMA')} + '₫'">750.000₫</span>
             </div>
             <div class="product-actions">
-              <a th:href="@{/product-detail}" href="/product-detail" class="btn-add-cart">
+              <a th:href="@{/products/{id}(id=${p.id})}" class="btn-add-cart">
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
                 Xem chi tiết & Đặt hoa
               </a>
             </div>
           </div>
         </div>
-
-        <!-- Sản phẩm 2 -->
-        <div class="product-card" data-category="hot budget">
-          <div class="product-thumb">
-            <div class="badge-stack">
-              <span class="badge badge-hot">Hot</span>
-            </div>
-            <a th:href="@{/product-detail}" href="/product-detail">
-              <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?q=80&w=600&auto=format&fit=crop" alt="Bó Hoa Sophia Mix White Style">
-            </a>
-          </div>
-          <div class="product-body">
-            <span class="product-category">Hoa Sinh Nhật</span>
-            <h3 class="product-title"><a th:href="@{/product-detail}" href="/product-detail">Bó Hoa Sophia Mix - Hồng Pastel & Cúc Tana</a></h3>
-            <div class="product-price-row">
-              <span class="price-current">480.000₫</span>
-              <span class="price-old">550.000₫</span>
-            </div>
-            <div class="product-actions">
-              <a th:href="@{/product-detail}" href="/product-detail" class="btn-add-cart">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-                Xem chi tiết & Đặt hoa
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sản phẩm 3 -->
-        <div class="product-card" data-category="mica">
-          <div class="product-thumb">
-            <div class="badge-stack">
-              <span class="badge badge-new">Mới</span>
-            </div>
-            <a th:href="@{/product-detail}" href="/product-detail">
-              <img src="https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?q=80&w=600&auto=format&fit=crop" alt="Hộp Hoa Mica Tulip White Beauty">
-            </a>
-          </div>
-          <div class="product-body">
-            <span class="product-category">Hộp Hoa Mica</span>
-            <h3 class="product-title"><a th:href="@{/product-detail}" href="/product-detail">Hộp Hoa Mica Tulip Pink Charm Trong Suốt</a></h3>
-            <div class="product-price-row">
-              <span class="price-current">850.000₫</span>
-            </div>
-            <div class="product-actions">
-              <a th:href="@{/product-detail}" href="/product-detail" class="btn-add-cart">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-                Xem chi tiết & Đặt hoa
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sản phẩm 4 -->
-        <div class="product-card" data-category="opening hot">
-          <div class="product-thumb">
-            <div class="badge-stack">
-              <span class="badge badge-express">Giao 60p</span>
-            </div>
-            <a th:href="@{/product-detail}" href="/product-detail">
-              <img src="https://images.unsplash.com/photo-1597848212624-a19eb35e2651?q=80&w=600&auto=format&fit=crop" alt="Giỏ Hoa Khai Trương Thịnh Vượng">
-            </a>
-          </div>
-          <div class="product-body">
-            <span class="product-category">Hoa Khai Trương</span>
-            <h3 class="product-title"><a th:href="@{/product-detail}" href="/product-detail">Giỏ Hoa Khai Trương Phú Quý - Hướng Dương & Hồng Cam</a></h3>
-            <div class="product-price-row">
-              <span class="price-current">1.250.000₫</span>
-              <span class="price-old">1.400.000₫</span>
-            </div>
-            <div class="product-actions">
-              <a th:href="@{/product-detail}" href="/product-detail" class="btn-add-cart">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-                Xem chi tiết & Đặt hoa
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sản phẩm 5 -->
-        <div class="product-card" data-category="budget">
-          <div class="product-thumb">
-            <div class="badge-stack">
-              <span class="badge badge-sale">-15%</span>
-            </div>
-            <a th:href="@{/product-detail}" href="/product-detail">
-              <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?q=80&w=600&auto=format&fit=crop" alt="Bó Hoa Tốt Nghiệp Nắng Hạ">
-            </a>
-          </div>
-          <div class="product-body">
-            <span class="product-category">Hoa Tốt Nghiệp</span>
-            <h3 class="product-title"><a th:href="@{/product-detail}" href="/product-detail">Bó Hoa Tốt Nghiệp Nắng Hạ - 3 Bông Hướng Dương & Baby</a></h3>
-            <div class="product-price-row">
-              <span class="price-current">350.000₫</span>
-              <span class="price-old">410.000₫</span>
-            </div>
-            <div class="product-actions">
-              <a th:href="@{/product-detail}" href="/product-detail" class="btn-add-cart">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-                Xem chi tiết & Đặt hoa
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sản phẩm 6 -->
-        <div class="product-card" data-category="hot">
-          <div class="product-thumb">
-            <div class="badge-stack">
-              <span class="badge badge-new">Mới</span>
-            </div>
-            <a th:href="@{/product-detail}" href="/product-detail">
-              <img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?q=80&w=600&auto=format&fit=crop" alt="Giỏ Hoa Sweet Pastel">
-            </a>
-          </div>
-          <div class="product-body">
-            <span class="product-category">Giỏ Hoa Tươi</span>
-            <h3 class="product-title"><a th:href="@{/product-detail}" href="/product-detail">Giỏ Hoa Sweet Pastel - Cẩm Tú Cầu Xanh & Hồng Kem</a></h3>
-            <div class="product-price-row">
-              <span class="price-current">680.000₫</span>
-            </div>
-            <div class="product-actions">
-              <a th:href="@{/product-detail}" href="/product-detail" class="btn-add-cart">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-                Xem chi tiết & Đặt hoa
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sản phẩm 7 -->
-        <div class="product-card" data-category="budget">
-          <div class="product-thumb">
-            <a th:href="@{/product-detail}" href="/product-detail">
-              <img src="https://images.unsplash.com/photo-1562690868-60bbe7293e94?q=80&w=600&auto=format&fit=crop" alt="Bó Hoa Cúc Tana Mộc Mạc">
-            </a>
-          </div>
-          <div class="product-body">
-            <span class="product-category">Bó Hoa Tươi</span>
-            <h3 class="product-title"><a th:href="@{/product-detail}" href="/product-detail">Bó Hoa Cúc Tana Mộc Mạc - Phong Cách Hàn Quốc</a></h3>
-            <div class="product-price-row">
-              <span class="price-current">390.000₫</span>
-            </div>
-            <div class="product-actions">
-              <a th:href="@{/product-detail}" href="/product-detail" class="btn-add-cart">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-                Xem chi tiết & Đặt hoa
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Sản phẩm 8 -->
-        <div class="product-card" data-category="opening">
-          <div class="product-thumb">
-            <div class="badge-stack">
-              <span class="badge badge-hot">VIP</span>
-            </div>
-            <a th:href="@{/product-detail}" href="/product-detail">
-              <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=600&auto=format&fit=crop" alt="Kệ Hoa Khai Trương Hồng Phát">
-            </a>
-          </div>
-          <div class="product-body">
-            <span class="product-category">Kệ Hoa Sự Kiện</span>
-            <h3 class="product-title"><a th:href="@{/product-detail}" href="/product-detail">Kệ Hoa Khai Trương Hồng Phát - Lan Hồ Điệp & Hồng Đỏ</a></h3>
-            <div class="product-price-row">
-              <span class="price-current">1.850.000₫</span>
-              <span class="price-old">2.100.000₫</span>
-            </div>
-            <div class="product-actions">
-              <a th:href="@{/product-detail}" href="/product-detail" class="btn-add-cart">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-                Xem chi tiết & Đặt hoa
-              </a>
-            </div>
-          </div>
-        </div>
-
       </div>
 
       <div style="text-align: center; margin-top: 40px;">

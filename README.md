@@ -17,3 +17,10 @@ FlowerStore là website kinh doanh hoa tươi trực tuyến.
 - Đặt hàng
 - Quản lý đơn hàng
 - Quản trị website
+## 4. Xây dựng chức năng sản phẩm
+- Hiển thị danh sách hoa.
+- Xem chi tiết sản phẩm.
+- Thêm sản phẩm mới.
+- Cập nhật thông tin sản phẩm.
+- Xóa sản phẩm.
+- Tìm kiếm sản phẩm.

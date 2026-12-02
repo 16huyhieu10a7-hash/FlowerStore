@@ -59,3 +59,11 @@
 - Quản lý tài khoản khách hàng.
 - Quản lý đơn hàng.
 - Theo dõi hoạt động website.
+
+## 7. Kiểm thử và sửa lỗi
+- Kiểm thử chức năng đăng nhập.
+- Kiểm thử chức năng sản phẩm.
+- Kiểm thử giỏ hàng.
+- Kiểm thử đặt hàng.
+- Kiểm thử chức năng quản trị.
+- Sửa lỗi phát hiện trong quá trình kiểm thử.

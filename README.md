@@ -51,3 +51,11 @@
 - Tính tổng tiền đơn hàng.
 - Nhập thông tin nhận hàng.
 - Xác nhận đặt hàng.
+
+## 6. Xây dựng chức năng quản trị
+- Đăng nhập quản trị viên.
+- Quản lý sản phẩm.
+- Quản lý danh mục hoa.
+- Quản lý tài khoản khách hàng.
+- Quản lý đơn hàng.
+- Theo dõi hoạt động website.

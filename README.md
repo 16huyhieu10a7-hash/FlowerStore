@@ -1,9 +1,9 @@
 ## Thành viên nhóm
-- Thành viên 1
-- Thành viên 2
-- Thành viên 3
-- Thành viên 4
-- Thành viên 5
+- Phan Nguyễn Minh Triết
+- TNguyễn Quốc Huy
+- Phạm Thành Đạt
+- Nguyễn Trọng Phúc
+- Hà Huy Hiếu
 
 ## Chức năng chính
 - Quản lý sản phẩm hoa

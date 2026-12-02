@@ -1,3 +1,18 @@
+## Thành viên nhóm
+- Thành viên 1
+- Thành viên 2
+- Thành viên 3
+- Thành viên 4
+- Thành viên 5
+
+## Chức năng chính
+- Quản lý sản phẩm hoa
+- Xem chi tiết sản phẩm
+- Giỏ hàng
+- Đặt hàng
+- Quản lý đơn hàng
+- Quản trị website
+
 ## 1. Phân tích yêu cầu dự án
 - Xác định mục tiêu website bán hoa trực tuyến.
 - Xác định đối tượng khách hàng.
@@ -20,3 +35,11 @@
 - Xây dựng bảng giỏ hàng.
 - Xây dựng bảng đơn hàng.
 - Xác định khóa chính và khóa ngoại.
+
+## 4. Xây dựng chức năng sản phẩm
+- Hiển thị danh sách hoa.
+- Xem chi tiết sản phẩm.
+- Thêm sản phẩm mới.
+- Cập nhật thông tin sản phẩm.
+- Xóa sản phẩm.
+- Tìm kiếm sản phẩm.

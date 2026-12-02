@@ -17,3 +17,10 @@ FlowerStore là website kinh doanh hoa tươi trực tuyến.
 - Đặt hàng
 - Quản lý đơn hàng
 - Quản trị website
+## 7. Kiểm thử và sửa lỗi
+- Kiểm thử chức năng đăng nhập.
+- Kiểm thử chức năng sản phẩm.
+- Kiểm thử giỏ hàng.
+- Kiểm thử đặt hàng.
+- Kiểm thử chức năng quản trị.
+- Sửa lỗi phát hiện trong quá trình kiểm thử.

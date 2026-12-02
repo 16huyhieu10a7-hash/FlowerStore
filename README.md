@@ -67,3 +67,11 @@
 - Kiểm thử đặt hàng.
 - Kiểm thử chức năng quản trị.
 - Sửa lỗi phát hiện trong quá trình kiểm thử.
+
+## 8. Hoàn thiện báo cáo và thuyết trình
+- Tổng hợp nội dung dự án.
+- Chụp ảnh giao diện website.
+- Hoàn thiện báo cáo Word.
+- Chuẩn bị slide thuyết trình.
+- Phân chia nội dung thuyết trình cho thành viên.
+- Kiểm tra và hoàn thiện sản phẩm.

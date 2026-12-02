@@ -43,3 +43,11 @@
 - Cập nhật thông tin sản phẩm.
 - Xóa sản phẩm.
 - Tìm kiếm sản phẩm.
+
+## 5. Xây dựng chức năng giỏ hàng và đặt hàng
+- Thêm hoa vào giỏ hàng.
+- Cập nhật số lượng sản phẩm.
+- Xóa sản phẩm khỏi giỏ hàng.
+- Tính tổng tiền đơn hàng.
+- Nhập thông tin nhận hàng.
+- Xác nhận đặt hàng.

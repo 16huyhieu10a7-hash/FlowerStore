@@ -10,6 +10,7 @@ public interface CategoryService {
     Page<Category> findAll(int page, int size);
     List<Category> findAll();
     Optional<Category> findById(Integer id);
+    Optional<Category> findBySlug(String slug);
     Category save(Category category);
     void deleteById(Integer id);
     boolean existsBySlug(String slug);

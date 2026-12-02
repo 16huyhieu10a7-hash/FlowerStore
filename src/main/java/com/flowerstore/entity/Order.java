@@ -17,7 +17,6 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 public class Order {
 
     @Id
@@ -75,13 +74,11 @@ public class Order {
     @NotNull(message = "Phương thức thanh toán không được để trống")
     @Enumerated(EnumType.STRING)
     @Column(name = "payment_method", nullable = false, length = 30)
-    @Builder.Default
     private PaymentMethod paymentMethod = PaymentMethod.COD;
 
     @NotNull(message = "Trạng thái đơn hàng không được để trống")
     @Enumerated(EnumType.STRING)
     @Column(name = "order_status", nullable = false, length = 30)
-    @Builder.Default
     private OrderStatus orderStatus = OrderStatus.PLACED;
 
     @Column(name = "ordered_at")
@@ -101,7 +98,6 @@ public class Order {
             cascade = CascadeType.ALL,
             orphanRemoval = true
     )
-    @Builder.Default
     private List<OrderDetail> orderDetails = new ArrayList<>();
 
     @PrePersist

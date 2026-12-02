@@ -4,19 +4,24 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{client/layout}">
 <head>
-  <title>Bó Hoa Tulip White July - Trắng Tinh Khôi - Vườn Hoa Tươi</title>
+  <title th:text="${product.name + ' - Vườn Hoa Tươi'}">Chi Tiết Mẫu Hoa - Vườn Hoa Tươi</title>
 </head>
 <body>
   <div layout:fragment="content">
-<!-- ================= BREADCRUMB ================= -->
+  <!-- ================= BREADCRUMB ================= -->
   <div class="breadcrumb-wrap">
     <div class="container">
       <ul class="breadcrumb-list">
         <li><a th:href="@{/}" href="/">Trang Chủ</a></li>
         <li class="breadcrumb-separator">/</li>
-        <li><a th:href="@{/products}" href="/products">Bó Hoa Tươi</a></li>
+        <li>
+          <a th:if="${product.category != null}"
+             th:href="@{/products(category=${product.category.slug})}"
+             th:text="${product.category.name}">Bó Hoa Tươi</a>
+          <a th:if="${product.category == null}" th:href="@{/products}">Mẫu Hoa Tươi</a>
+        </li>
         <li class="breadcrumb-separator">/</li>
-        <li style="color: var(--color-text-main); font-weight: 500;">Bó Hoa Tulip White July</li>
+        <li style="color: var(--color-text-main); font-weight: 500;" th:text="${product.name}">Tên Mẫu Hoa</li>
       </ul>
     </div>
   </div>
@@ -25,41 +30,27 @@
   <main class="p-detail-container">
     <div class="container">
       
-      <!-- Top Grid: Gallery & Customization Info -->
+      <!-- Top Grid: Gallery & Info -->
       <div class="p-detail-grid">
         
-        <!-- Left: Image Gallery -->
+        <!-- Left: Image Box -->
         <div class="gallery-wrap">
           <div class="main-image-box">
-            <img id="main-product-img" src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=1000&auto=format&fit=crop" alt="Bó Hoa Tulip White July - Trắng Tinh Khôi">
+            <img id="main-product-img" th:src="${product.imageUrl}" th:alt="${product.name}">
           </div>
-          <!-- <div class="gallery-thumbs">
-            <div class="thumb-item active">
-              <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=200&auto=format&fit=crop" alt="Góc 1">
-            </div>
-            <div class="thumb-item">
-              <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?q=80&w=200&auto=format&fit=crop" alt="Góc 2">
-            </div>
-            <div class="thumb-item">
-              <img src="https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?q=80&w=200&auto=format&fit=crop" alt="Góc 3">
-            </div>
-            <div class="thumb-item">
-              <img src="https://images.unsplash.com/photo-1562690868-60bbe7293e94?q=80&w=200&auto=format&fit=crop" alt="Góc 4">
-            </div>
-          </div> -->
         </div>
 
         <!-- Right: Product Customization & Ordering Form -->
         <div class="p-detail-info">
           <div class="p-detail-meta">
-            <span>Danh mục: <strong>Bó Hoa Tươi</strong></span>
+            <span>Danh mục: <strong th:text="${product.category != null ? product.category.name : 'Hoa Tươi'}">Bó Hoa Tươi</strong></span>
             <span>•</span>
-            <span>Mã SP: <strong>VHT-TL102</strong></span>
+            <span>Mã SP: <strong th:text="'VHT-' + ${product.id}">VHT-101</strong></span>
             <span>•</span>
-            <span style="color: #27AE60; font-weight: 500;">✓ Còn hoa (Giao nhanh 60p)</span>
+            <span style="color: #27AE60; font-weight: 500;">✓ Còn hoa (Giao nhanh 60-90p)</span>
           </div>
 
-          <h1 class="p-detail-title">Bó Hoa Tulip White July - Trắng Tinh Khôi</h1>
+          <h1 class="p-detail-title" th:text="${product.name}">Tên Mẫu Hoa Tươi</h1>
 
           <div class="p-detail-rating">
             <div class="p-detail-stars">
@@ -69,81 +60,42 @@
               <svg style="width:16px;height:16px;" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
               <svg style="width:16px;height:16px;" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
             </div>
-            <span><strong>5.0</strong> (48 Đánh giá của khách hàng)</span>
+            <span><strong>5.0</strong> (Được khách hàng đánh giá cao)</span>
           </div>
 
           <!-- Price Box -->
           <div class="p-detail-price-box">
-            <span class="p-detail-price">650.000₫</span>
-            <span class="p-detail-old-price">750.000₫</span>
-            <span class="save-badge">Tiết kiệm 100.000₫ (-13%)</span>
+            <span class="p-detail-price" th:text="${#numbers.formatDecimal(product.price, 0, 'POINT', 0, 'COMMA')} + '₫'">650.000₫</span>
+            <span th:if="${product.oldPrice != null}" class="p-detail-old-price"
+                  th:text="${#numbers.formatDecimal(product.oldPrice, 0, 'POINT', 0, 'COMMA')} + '₫'">750.000₫</span>
+            <span th:if="${product.oldPrice != null}" class="save-badge"
+                  th:text="'Tiết kiệm ' + ${#numbers.formatDecimal(product.oldPrice - product.price, 0, 'POINT', 0, 'COMMA')} + '₫'">Tiết kiệm</span>
           </div>
 
-          <p class="p-detail-desc">
-            Bó hoa Tulip trắng nhập khẩu Hà Lan phối cùng cúc tana mộc mạc và lá bạc nhập. Món quà mang thông điệp tình yêu thuần khiết, chân thành và sự trân trọng tuyệt đối dành cho người thương.
+          <p class="p-detail-desc" th:text="${product.description}">
+            Mô tả sản phẩm hoa tươi.
           </p>
 
           <!-- Flower Composition Box -->
-          <div class="composition-box">
+          <div class="composition-box" th:if="${product.composition != null and !product.composition.isBlank()}">
             <div class="composition-title">
               <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
               Thành Phần Hoa Thiết Kế:
             </div>
             <ul class="composition-list">
-              <li>10 cành Tulip trắng nhập khẩu Hà Lan căng nụ</li>
-              <li>Cúc Tana Hà Lan mộc mạc điểm xuyết xung quanh</li>
-              <li>Lá bạc Eucalyptus nhập khẩu tạo điểm nhấn mềm mại</li>
-              <li>Giấy gói lụa cao cấp phối nơ ruy-băng xanh rêu Botanic</li>
+              <li th:each="comp : ${#strings.arraySplit(product.composition, ',')}" th:text="${comp.trim()}">Tên loài hoa</li>
             </ul>
           </div>
 
-          <form th:action="@{/checkout}" action="/checkout" method="GET">
-            
-            <!-- Option Size / Version -->
-            <div class="option-section">
-              <label class="option-label">Chọn Kích Cỡ / Phiên Bản Bó Hoa:</label>
-              <div class="size-selector">
-                <div class="size-btn active">
-                  <span class="size-name">Tiêu Chuẩn</span>
-                  <span class="size-price">10 cành Tulip · 650.000₫</span>
-                </div>
-                <div class="size-btn">
-                  <span class="size-name">Deluxe</span>
-                  <span class="size-price">15 cành Tulip · 890.000₫</span>
-                </div>
-                <div class="size-btn">
-                  <span class="size-name">Premium</span>
-                  <span class="size-price">20 cành Tulip · 1.150.000₫</span>
-                </div>
-              </div>
-            </div>
+          <!-- Form Dat Hang / Them Vao Gio Hang -->
+          <form th:action="@{/cart/add}" method="POST">
+            <input type="hidden" name="productId" th:value="${product.id}">
 
             <!-- Free Greeting Card Text -->
-            <div class="form-group" style="margin-bottom: 20px;">
+            <div class="form-group" style="margin-top: 20px; margin-bottom: 20px;">
               <label class="form-label" for="card-text">Nội Dung In Trên Thiệp Mừng (Miễn Phí):</label>
               <div class="input-wrap">
-                <input type="text" id="card-text" class="form-input" placeholder="Ví dụ: Chúc mừng sinh nhật em yêu! Mãi yêu em..." value="Chúc em luôn rạng rỡ và hạnh phúc như những đóa Tulip trắng!">
-              </div>
-            </div>
-
-            <!-- Addon Options -->
-            <div class="option-section">
-              <label class="option-label">Mua Kèm Quà Tặng Ưu Đãi:</label>
-              <div class="addon-list">
-                <label class="addon-item checkbox-label">
-                  <span style="display:flex;align-items:center;gap:8px;">
-                    <input type="checkbox" checked>
-                    <span>🎂 Bánh kem mini trang trí hoa tươi (12cm)</span>
-                  </span>
-                  <strong style="color:var(--color-primary-dark);">+150.000₫</strong>
-                </label>
-                <label class="addon-item checkbox-label">
-                  <span style="display:flex;align-items:center;gap:8px;">
-                    <input type="checkbox">
-                    <span>🧸 Gấu bông mini đính nơ xinh xắn (20cm)</span>
-                  </span>
-                  <strong style="color:var(--color-primary-dark);">+80.000₫</strong>
-                </label>
+                <input type="text" id="card-text" name="cardMessage" class="form-input" placeholder="Ví dụ: Chúc mừng sinh nhật em yêu! Chúc em luôn rạng rỡ và hạnh phúc...">
               </div>
             </div>
 
@@ -152,17 +104,17 @@
               <label class="option-label">Số Lượng:</label>
               <div class="cta-row">
                 <div class="quantity-control">
-                  <button type="button" class="qty-btn">-</button>
-                  <input type="text" class="qty-input" value="1" readonly>
-                  <button type="button" class="qty-btn">+</button>
+                  <button type="button" class="qty-btn" onclick="const q = document.getElementById('qty-input'); let v = parseInt(q.value) || 1; if(v > 1) q.value = v - 1;">-</button>
+                  <input type="number" id="qty-input" name="quantity" class="qty-input" value="1" min="1" max="99" style="width: 50px; text-align: center; border: none; font-weight: 600;">
+                  <button type="button" class="qty-btn" onclick="const q = document.getElementById('qty-input'); let v = parseInt(q.value) || 1; if(v < 99) q.value = v + 1;">+</button>
                 </div>
                 
-                <button type="submit" class="btn btn-accent btn-full" style="padding: 12px 20px;">
+                <button type="submit" name="buyNow" value="true" class="btn btn-accent btn-full" style="padding: 12px 20px;">
                   🚀 Mua Ngay (Giao Hỏa Tốc 60p)
                 </button>
-                <a th:href="@{/cart}" href="/cart" class="btn btn-outline" style="padding: 12px 20px;">
+                <button type="submit" class="btn btn-outline" style="padding: 12px 20px;">
                   🛒 Thêm Vào Giỏ
-                </a>
+                </button>
               </div>
             </div>
 
@@ -175,104 +127,71 @@
       <!-- Detail Tabs (Mô tả chi tiết & Cam kết) -->
       <div class="detail-tabs-wrap">
         <div class="detail-tab-nav">
-          <button class="detail-tab-btn active">Mô Tả Chi Tiết & Ý Nghĩa</button>
-          <button class="detail-tab-btn">Cam Kết Dịch Vụ 4 Bước</button>
-          <button class="detail-tab-btn">Hướng Dẫn Dưỡng Hoa Tươi Lâu</button>
+          <button type="button" class="detail-tab-btn active" onclick="switchTab(0)">Mô Tả Chi Tiết & Ý Nghĩa</button>
+          <button type="button" class="detail-tab-btn" onclick="switchTab(1)">Cam Kết Dịch Vụ 4 Bước</button>
+          <button type="button" class="detail-tab-btn" onclick="switchTab(2)">Hướng Dẫn Dưỡng Hoa Tươi Lâu</button>
         </div>
 
-        <div class="detail-tab-content">
-          <p style="margin-bottom: 14px;"><strong>Tulip White July</strong> là biểu tượng thuần khiết nhất của tình yêu chân thành và sự trân trọng. Những đóa Tulip trắng nhập khẩu trực tiếp từ Hà Lan được Vườn Hoa Tươi thiết kế theo phong cách Hàn Quốc tối giản nhưng vô cùng tinh tế.</p>
-          <p style="margin-bottom: 14px;">Mẫu bó hoa này đặc biệt phù hợp để tặng sinh nhật người yêu, tặng kỷ niệm ngày cưới, tặng mẹ hoặc đồng nghiệp trong các dịp chúc mừng đặc biệt.</p>
-          <ul style="padding-left: 20px; list-style-type: check;">
-            <li>100% Hoa tươi mới nhập hàng ngày từ Đà Lạt & Hà Lan.</li>
-            <li>Đính kèm thiệp chúc mừng thiết kế in theo nội dung riêng của bạn.</li>
-            <li>Gửi ảnh chụp hoa thực tế trước khi giao để bạn duyệt hài lòng 100%.</li>
+        <div class="detail-tab-pane" style="display: block; padding: 24px; background: #fff; border-radius: 0 0 8px 8px; border: 1px solid var(--color-border); border-top: none;">
+          <p style="margin-bottom: 14px; line-height: 1.7;" th:text="${product.description}"></p>
+          <ul style="padding-left: 20px; line-height: 1.8;">
+            <li>100% Hoa tươi mới nhập hàng ngày từ Đà Lạt & các nguồn hoa nhập khẩu chất lượng cao.</li>
+            <li>Đính kèm thiệp chúc mừng thiết kế in theo nội dung riêng của quý khách.</li>
+            <li>Gửi ảnh chụp sản phẩm thực tế trước khi giao để quý khách duyệt hài lòng 100%.</li>
+          </ul>
+        </div>
+
+        <div class="detail-tab-pane" style="display: none; padding: 24px; background: #fff; border-radius: 0 0 8px 8px; border: 1px solid var(--color-border); border-top: none;">
+          <h4 style="margin-bottom: 12px; font-weight: 600;">Quy Trình Phục Vụ Chuẩn 4 Bước Tại Vườn Hoa Tươi:</h4>
+          <ol style="padding-left: 20px; line-height: 1.8;">
+            <li><strong>Tiếp nhận & Tư vấn:</strong> Xác nhận mẫu hoa, nội dung thiệp chúc và thời gian giao hàng mong muốn.</li>
+            <li><strong>Thiết kế tỉ mỉ:</strong> Florist tuyển chọn từng cành hoa tươi nhất và cắm theo chuẩn mẫu.</li>
+            <li><strong>Chụp ảnh duyệt hoa:</strong> Gửi ảnh hoa thực tế qua Zalo/SĐT để khách hàng xác nhận trước khi giao.</li>
+            <li><strong>Giao hàng hỏa tốc:</strong> Shipper chuyên nghiệp vận chuyển an toàn, không dập nát hoa, đúng hẹn 60-90 phút.</li>
+          </ol>
+        </div>
+
+        <div class="detail-tab-pane" style="display: none; padding: 24px; background: #fff; border-radius: 0 0 8px 8px; border: 1px solid var(--color-border); border-top: none;">
+          <h4 style="margin-bottom: 12px; font-weight: 600;">Mẹo Giữ Hoa Tươi Lâu Tại Nhà:</h4>
+          <ul style="padding-left: 20px; line-height: 1.8;">
+            <li>Cắt xéo gốc 45 độ trước khi cắm vào bình nước sạch.</li>
+            <li>Thay nước mỗi ngày 1 lần vào buổi sáng và tỉa bớt lá ngập trong nước.</li>
+            <li>Đặt bình hoa nơi thoáng mát, tránh ánh nắng trực tiếp gay gắt và luồng gió thổi trực diện từ máy lạnh.</li>
           </ul>
         </div>
       </div>
 
       <!-- Related Products -->
-      <div class="products-section" style="background:none; padding: 60px 0 0 0;">
+      <div class="products-section" style="background:none; padding: 60px 0 0 0;" th:if="${!#lists.isEmpty(relatedProducts)}">
         <div class="section-header">
-          <div class="section-subtitle">Gợi ý dành cho bạn</div>
+          <div class="section-subtitle">Gợi ý cùng danh mục</div>
           <h2 class="section-title">Mẫu Hoa Tương Tự</h2>
         </div>
 
         <div class="product-grid">
-          <!-- Item 1 -->
-          <div class="product-card">
+          <div th:each="rp : ${relatedProducts}" class="product-card">
             <div class="product-thumb">
-              <span class="badge-stack"><span class="badge badge-hot">Hot</span></span>
-              <a th:href="@{/product-detail}" href="/product-detail">
-                <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?q=80&w=600&auto=format&fit=crop" alt="Bó Hoa Sophia Mix">
+              <div class="badge-stack" th:if="${rp.badgeTag != null and !rp.badgeTag.isBlank()}">
+                <span class="badge"
+                      th:classappend="${rp.badgeTag == 'Sale' ? 'badge-sale' : (rp.badgeTag == 'Hot' ? 'badge-hot' : 'badge-new')}"
+                      th:text="${rp.badgeTag}">Hot</span>
+              </div>
+              <a th:href="@{/products/{id}(id=${rp.id})}">
+                <img th:src="${rp.imageUrl}" th:alt="${rp.name}">
               </a>
             </div>
             <div class="product-body">
-              <span class="product-category">Hoa Sinh Nhật</span>
-              <h3 class="product-title"><a th:href="@{/product-detail}" href="/product-detail">Bó Hoa Sophia Mix - Hồng Pastel & Cúc Tana</a></h3>
+              <span class="product-category" th:text="${rp.category != null ? rp.category.name : 'Hoa Tươi'}">Bó Hoa Tươi</span>
+              <h3 class="product-title">
+                <a th:href="@{/products/{id}(id=${rp.id})}" th:text="${rp.name}">Tên Mẫu Hoa</a>
+              </h3>
               <div class="product-price-row">
-                <span class="price-current">480.000₫</span>
+                <span class="price-current" th:text="${#numbers.formatDecimal(rp.price, 0, 'POINT', 0, 'COMMA')} + '₫'">650.000₫</span>
+                <span th:if="${rp.oldPrice != null}" class="price-old"
+                      th:text="${#numbers.formatDecimal(rp.oldPrice, 0, 'POINT', 0, 'COMMA')} + '₫'">750.000₫</span>
               </div>
               <div class="product-actions">
-                <a th:href="@{/product-detail}" href="/product-detail" class="btn-add-cart">Xem chi tiết</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Item 2 -->
-          <div class="product-card">
-            <div class="product-thumb">
-              <span class="badge-stack"><span class="badge badge-new">Mới</span></span>
-              <a th:href="@{/product-detail}" href="/product-detail">
-                <img src="https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?q=80&w=600&auto=format&fit=crop" alt="Hộp Hoa Mica Tulip">
-              </a>
-            </div>
-            <div class="product-body">
-              <span class="product-category">Hộp Hoa Mica</span>
-              <h3 class="product-title"><a th:href="@{/product-detail}" href="/product-detail">Hộp Hoa Mica Tulip Pink Charm Trong Suốt</a></h3>
-              <div class="product-price-row">
-                <span class="price-current">850.000₫</span>
-              </div>
-              <div class="product-actions">
-                <a th:href="@{/product-detail}" href="/product-detail" class="btn-add-cart">Xem chi tiết</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Item 3 -->
-          <div class="product-card">
-            <div class="product-thumb">
-              <a th:href="@{/product-detail}" href="/product-detail">
-                <img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?q=80&w=600&auto=format&fit=crop" alt="Giỏ Hoa Sweet Pastel">
-              </a>
-            </div>
-            <div class="product-body">
-              <span class="product-category">Giỏ Hoa Tươi</span>
-              <h3 class="product-title"><a th:href="@{/product-detail}" href="/product-detail">Giỏ Hoa Sweet Pastel - Cẩm Tú Cầu Xanh & Hồng Kem</a></h3>
-              <div class="product-price-row">
-                <span class="price-current">680.000₫</span>
-              </div>
-              <div class="product-actions">
-                <a th:href="@{/product-detail}" href="/product-detail" class="btn-add-cart">Xem chi tiết</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Item 4 -->
-          <div class="product-card">
-            <div class="product-thumb">
-              <a th:href="@{/product-detail}" href="/product-detail">
-                <img src="https://images.unsplash.com/photo-1562690868-60bbe7293e94?q=80&w=600&auto=format&fit=crop" alt="Bó Cúc Tana Mộc Mạc">
-              </a>
-            </div>
-            <div class="product-body">
-              <span class="product-category">Bó Hoa Tươi</span>
-              <h3 class="product-title"><a th:href="@{/product-detail}" href="/product-detail">Bó Hoa Cúc Tana Mộc Mạc - Phong Cách Hàn Quốc</a></h3>
-              <div class="product-price-row">
-                <span class="price-current">390.000₫</span>
-              </div>
-              <div class="product-actions">
-                <a th:href="@{/product-detail}" href="/product-detail" class="btn-add-cart">Xem chi tiết</a>
+                <a th:href="@{/products/{id}(id=${rp.id})}" class="btn-add-cart">Xem chi tiết</a>
               </div>
             </div>
           </div>
@@ -282,7 +201,15 @@
     </div>
   </main>
 
-  <!-- ================= FOOTER ================= -->
+  <script>
+    function switchTab(index) {
+      const btns = document.querySelectorAll('.detail-tab-btn');
+      const panes = document.querySelectorAll('.detail-tab-pane');
+      btns.forEach((b, i) => b.classList.toggle('active', i === index));
+      panes.forEach((p, i) => p.style.display = i === index ? 'block' : 'none');
+    }
+  </script>
+
   </div>
 </body>
 </html>

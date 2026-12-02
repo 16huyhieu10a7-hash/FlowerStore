@@ -28,12 +28,16 @@
           <h1 class="auth-title">Đăng Nhập Tài Khoản</h1>
         </div>
 
-        <form th:action="@{/profile}" action="/profile" method="GET">
-          <!-- Input Email/SĐT -->
+        <!-- Thông báo lỗi hoặc thành công -->
+        <div th:if="${error}" style="padding: 10px 14px; background: #FDECEA; color: #D32F2F; border: 1px solid #F9C0BC; border-radius: 6px; margin-bottom: 16px; font-size: 0.9rem;" th:text="${error}"></div>
+        <div th:if="${message}" style="padding: 10px 14px; background: #E8F8F0; color: #1B8755; border: 1px solid #C4EED8; border-radius: 6px; margin-bottom: 16px; font-size: 0.9rem;" th:text="${message}"></div>
+
+        <form th:action="@{/login}" method="POST">
+          <!-- Input Email -->
           <div class="form-group">
-            <label class="form-label" for="login-identity">Email hoặc Số điện thoại <span class="required">*</span></label>
+            <label class="form-label" for="login-identity">Địa chỉ Email <span class="required">*</span></label>
             <div class="input-wrap">
-              <input type="text" id="login-identity" class="form-input" placeholder="nhapemail@gmail.com hoặc 090xxxxxxx" value="khachhang@vuonhoatuoi.vn" required>
+              <input type="email" id="login-identity" name="email" class="form-input" placeholder="nhapemail@gmail.com" th:value="${email}" required>
             </div>
           </div>
 
@@ -41,8 +45,8 @@
           <div class="form-group">
             <label class="form-label" for="login-password">Mật khẩu <span class="required">*</span></label>
             <div class="input-wrap">
-              <input type="password" id="login-password" class="form-input" placeholder="Nhập mật khẩu..." value="12345678" required>
-              <button type="button" class="input-icon-right" aria-label="Hiện mật khẩu">
+              <input type="password" id="login-password" name="password" class="form-input" placeholder="Nhập mật khẩu..." required>
+              <button type="button" class="input-icon-right" aria-label="Hiện mật khẩu" onclick="const p = document.getElementById('login-password'); p.type = p.type === 'password' ? 'text' : 'password';">
                 <svg style="width:20px;height:20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
               </button>
             </div>
@@ -51,7 +55,7 @@
           <!-- Checkbox & Link Quên mật khẩu -->
           <div class="form-options">
             <label class="checkbox-label">
-              <input type="checkbox" checked>
+              <input type="checkbox" name="rememberMe" value="true" th:checked="${rememberMe}">
               <span>Ghi nhớ đăng nhập</span>
             </label>
             <a th:href="@{/forgot-password}" href="/forgot-password" class="forgot-link">Quên mật khẩu?</a>

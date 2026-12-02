@@ -10,25 +10,42 @@
     </div>
 
     <div class="topbar-right">
-      <div class="topbar-search">
+      <!-- Search Form -->
+      <form th:action="@{/admin/orders}" method="GET" class="topbar-search">
         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-        <input type="text" placeholder="Tìm đơn hàng, khách hàng...">
-      </div>
+        <input type="text" name="q" placeholder="Tìm đơn hàng, khách hàng..." th:value="${param.q}">
+      </form>
 
-      <div class="icon-btn-wrap">
-        <button class="icon-btn" title="Thông báo đơn mới">
+      <!-- View Storefront Link -->
+      <a th:href="@{/}" class="icon-btn" title="Xem Cửa Hàng (Storefront)" target="_blank" style="text-decoration:none;">
+        <svg style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      </a>
+
+      <!-- Pending Orders Notification Bell -->
+      <a th:href="@{/admin/orders(status='PLACED')}" class="icon-btn-wrap" title="Đơn hàng mới chờ duyệt" style="text-decoration:none;">
+        <span class="icon-btn">
           <svg style="width:20px;height:20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
-        </button>
-        <span class="icon-badge">3</span>
-      </div>
+        </span>
+        <span class="icon-badge" th:text="${pendingOrdersCount != null ? pendingOrdersCount : 0}">0</span>
+      </a>
 
-      <div class="admin-user-profile">
-        <img class="admin-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop" alt="Avatar Admin">
+      <!-- Admin User Info -->
+      <div class="admin-user-profile" title="Tài khoản quản trị viên">
+        <div class="admin-avatar"
+             style="width:38px; height:38px; border-radius:50%; background:var(--color-primary-dark); color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.95rem; border:2px solid var(--color-primary-light);"
+             th:text="${currentUser != null and currentUser.fullName != null and !currentUser.fullName.isEmpty() ? currentUser.fullName.substring(0, 1).toUpperCase() : 'A'}">
+          A
+        </div>
         <div class="admin-user-info">
-          <span class="admin-name">Nguyễn Văn Quản Lý</span>
-          <span class="admin-role">Super Admin</span>
+          <span class="admin-name" th:text="${currentUser != null ? currentUser.fullName : 'Quản Trị Viên'}">Admin</span>
+          <span class="admin-role" th:text="${currentUser != null and currentUser.role != null ? (currentUser.role.name() == 'ADMIN' ? 'Super Admin' : 'Nhân Viên') : 'Admin'}">Super Admin</span>
         </div>
       </div>
+
+      <!-- Logout Action -->
+      <a th:href="@{/logout}" class="icon-btn" title="Đăng Xuất khỏi Admin" style="color:#c0392b; text-decoration:none;" onclick="return confirm('Bạn có chắc muốn đăng xuất khỏi trang quản trị?');">
+        <svg style="width:18px;height:18px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+      </a>
     </div>
   </header>
 </body>

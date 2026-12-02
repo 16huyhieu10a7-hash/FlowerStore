@@ -13,7 +13,6 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 public class Category {
 
     @Id
@@ -31,11 +30,9 @@ public class Category {
     private String slug;
 
     @Column(name = "is_active", nullable = false)
-    @Builder.Default
     private Boolean active = true;
 
     @OneToMany(mappedBy = "category")
-    @Builder.Default
     private List<Product> products = new ArrayList<>();
 
     @PrePersist

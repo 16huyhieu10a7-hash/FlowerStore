@@ -29,10 +29,10 @@
         <!-- Left Sidebar Navigation -->
         <aside class="account-sidebar">
           <div class="account-user-box">
-            <div class="account-user-avatar">AN</div>
+            <div class="account-user-avatar" th:text="${user != null and user.fullName != null and !user.fullName.isEmpty() ? user.fullName.substring(0, 1).toUpperCase() : 'U'}">U</div>
             <div>
-              <div class="account-user-name">Nguyễn Văn An</div>
-              <span class="account-user-badge">⭐ Thành viên Thân Thiết (1.250 điểm)</span>
+              <div class="account-user-name" th:text="${user != null ? user.fullName : 'Khách hàng'}">Khách hàng</div>
+              <span class="account-user-badge" th:text="'⭐ Chi tiêu: ' + (${user != null and user.totalSpent != null} ? ${#numbers.formatDecimal(user.totalSpent, 0, 'COMMA', 0, 'POINT')} : '0') + ' đ'">⭐ Chi tiêu: 0 đ</span>
             </div>
           </div>
 
@@ -43,13 +43,13 @@
             </a>
             <a th:href="@{/my-orders}" href="/my-orders" class="account-nav-link active">
               <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-              <span>Đơn hàng của tôi (2)</span>
+              <span th:text="'Đơn hàng của tôi (' + (${orderCount != null} ? ${orderCount} : 0) + ')'">Đơn hàng của tôi (0)</span>
             </a>
             <a th:href="@{/change-password}" href="/change-password" class="account-nav-link">
               <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
               <span>Đổi mật khẩu</span>
             </a>
-            <a th:href="@{/login}" href="/login" class="account-nav-link" style="color: var(--color-accent); margin-top: 8px;">
+            <a th:href="@{/logout}" href="/logout" class="account-nav-link" style="color: var(--color-accent); margin-top: 8px;" onclick="return confirm('Bạn có chắc muốn đăng xuất?')">
               <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
               <span>Đăng xuất</span>
             </a>
@@ -62,98 +62,91 @@
 
           <!-- Status Filter Tabs -->
           <div class="order-status-tabs">
-            <button type="button" class="order-status-tab active">Tất cả (2)</button>
-            <button type="button" class="order-status-tab">Chờ thanh toán (1)</button>
-            <button type="button" class="order-status-tab">Đang làm hoa (0)</button>
-            <button type="button" class="order-status-tab">Đã hoàn thành (1)</button>
-            <button type="button" class="order-status-tab">Đã hủy (0)</button>
+            <a th:href="@{/my-orders}" class="order-status-tab" th:classappend="${currentStatus == 'ALL'} ? 'active' : ''" style="text-decoration: none; display: inline-block;">
+              Tất cả (<span th:text="${allOrdersCount}">0</span>)
+            </a>
+            <a th:href="@{/my-orders(status='PLACED')}" class="order-status-tab" th:classappend="${currentStatus == 'PLACED'} ? 'active' : ''" style="text-decoration: none; display: inline-block;">
+              Chờ xác nhận (<span th:text="${placedCount}">0</span>)
+            </a>
+            <a th:href="@{/my-orders(status='CONFIRMED')}" class="order-status-tab" th:classappend="${currentStatus == 'CONFIRMED'} ? 'active' : ''" style="text-decoration: none; display: inline-block;">
+              Đã xác nhận (<span th:text="${confirmedCount}">0</span>)
+            </a>
+            <a th:href="@{/my-orders(status='DELIVERING')}" class="order-status-tab" th:classappend="${currentStatus == 'DELIVERING'} ? 'active' : ''" style="text-decoration: none; display: inline-block;">
+              Đang giao (<span th:text="${deliveringCount}">0</span>)
+            </a>
+            <a th:href="@{/my-orders(status='COMPLETED')}" class="order-status-tab" th:classappend="${currentStatus == 'COMPLETED'} ? 'active' : ''" style="text-decoration: none; display: inline-block;">
+              Hoàn thành (<span th:text="${completedCount}">0</span>)
+            </a>
+            <a th:href="@{/my-orders(status='CANCELLED')}" class="order-status-tab" th:classappend="${currentStatus == 'CANCELLED'} ? 'active' : ''" style="text-decoration: none; display: inline-block;">
+              Đã hủy (<span th:text="${cancelledCount}">0</span>)
+            </a>
           </div>
 
-          <!-- Order Item 1 (Newest / Pending VietQR) -->
-          <div class="order-card">
-            <div class="order-card-header">
-              <div>
-                <strong>Đơn hàng #VHT-88392</strong>
-                <span style="color: var(--color-text-muted); margin-left: 10px; font-size: 0.8rem;">(Ngày đặt: 22/09/2026 14:30)</span>
-              </div>
-              <span class="badge-order-status status-pending">Chờ thanh toán VietQR</span>
-            </div>
-
-            <div class="order-card-body">
-              <div class="checkout-summary-item" style="padding: 8px 0;">
-                <div class="checkout-summary-thumb">
-                  <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=300&auto=format&fit=crop" alt="Bó Hoa Tulip White July">
-                </div>
-                <div style="flex: 1;">
-                  <div class="checkout-summary-name">Bó Hoa Tulip White July - Trắng Tinh Khôi</div>
-                  <div class="checkout-summary-meta">Size Tiêu chuẩn | Kèm Thiệp Mừng</div>
-                </div>
-                <div style="font-size: 0.88rem; font-weight: 600; color: var(--color-text-main);">850.000đ x 1</div>
-              </div>
-
-              <div class="checkout-summary-item" style="padding: 8px 0;">
-                <div class="checkout-summary-thumb">
-                  <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?q=80&w=300&auto=format&fit=crop" alt="Lẵng Hoa Hướng Dương Bright Day">
-                </div>
-                <div style="flex: 1;">
-                  <div class="checkout-summary-name">Lẵng Hoa Hướng Dương Bright Day</div>
-                  <div class="checkout-summary-meta">Size Lớn (+150K)</div>
-                </div>
-                <div style="font-size: 0.88rem; font-weight: 600; color: var(--color-text-main);">1.100.000đ x 1</div>
-              </div>
-
-              <div class="checkout-summary-item" style="padding: 8px 0;">
-                <div class="checkout-summary-thumb">
-                  <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=300&auto=format&fit=crop" alt="Hộp Hoa Hồng Ecuador Velvet Red">
-                </div>
-                <div style="flex: 1;">
-                  <div class="checkout-summary-name">Hộp Hoa Hồng Ecuador Velvet Red</div>
-                  <div class="checkout-summary-meta">Size Tiêu chuẩn</div>
-                </div>
-                <div style="font-size: 0.88rem; font-weight: 600; color: var(--color-text-main);">680.000đ x 2</div>
-              </div>
-            </div>
-
-            <div class="order-card-footer">
-              <div style="font-size: 0.9rem;">
-                Tổng tiền: <span style="font-size: 1.15rem; font-weight: 700; color: var(--color-accent); margin-left: 6px;">3.210.000đ</span>
-              </div>
-              <div style="display: flex; gap: 8px;">
-                <button type="button" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.82rem;" onclick="alert('Vui lòng liên hệ Hotline 093.188.8180 để hỗ trợ hủy đơn hàng này.')">Hủy Đơn</button>
-                <a th:href="@{/order-success}" href="/order-success" class="btn btn-primary" style="padding: 6px 14px; font-size: 0.82rem;">Thanh Toán VietQR</a>
-              </div>
-            </div>
+          <!-- Empty State -->
+          <div th:if="${orders == null or orders.isEmpty()}" style="text-align: center; padding: 48px 20px; background-color: var(--color-bg-warm); border-radius: var(--radius-sm); border: 1px dashed var(--color-border);">
+            <div style="font-size: 3rem; margin-bottom: 12px;">🌸</div>
+            <h3 style="font-size: 1.15rem; margin-bottom: 8px; color: var(--color-text-main);">Chưa có đơn hàng nào</h3>
+            <p style="color: var(--color-text-muted); font-size: 0.9rem; margin-bottom: 20px;">Bạn chưa thực hiện đơn đặt hoa nào trong mục này.</p>
+            <a th:href="@{/products}" class="btn btn-primary" style="padding: 10px 24px; font-size: 0.9rem;">Khám Phá Hoa Tươi Ngay</a>
           </div>
 
-          <!-- Order Item 2 (Completed) -->
-          <div class="order-card">
-            <div class="order-card-header">
-              <div>
-                <strong>Đơn hàng #VHT-82104</strong>
-                <span style="color: var(--color-text-muted); margin-left: 10px; font-size: 0.8rem;">(Ngày đặt: 14/08/2026 09:15)</span>
-              </div>
-              <span class="badge-order-status status-completed">Đã hoàn thành</span>
-            </div>
-
-            <div class="order-card-body">
-              <div class="checkout-summary-item" style="padding: 8px 0;">
-                <div class="checkout-summary-thumb">
-                  <img src="https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?q=80&w=300&auto=format&fit=crop" alt="Lẵng Hoa Khai Trương Phát Tài Red Satin">
+          <!-- Orders List -->
+          <div th:unless="${orders == null or orders.isEmpty()}">
+            <div th:each="order : ${orders}" class="order-card">
+              <div class="order-card-header">
+                <div>
+                  <strong>Đơn hàng #<span th:text="${order.orderCode}">HD-001</span></strong>
+                  <span style="color: var(--color-text-muted); margin-left: 10px; font-size: 0.8rem;">
+                    (Ngày đặt: <span th:text="${order.orderedAt != null ? #temporals.format(order.orderedAt, 'dd/MM/yyyy HH:mm') : ''}">22/09/2026 14:30</span>)
+                  </span>
                 </div>
-                <div style="flex: 1;">
-                  <div class="checkout-summary-name">Lẵng Hoa Khai Trương Phát Tài Red Satin</div>
-                  <div class="checkout-summary-meta">Kèm Kệ Đứng & Banner In Tên Công Ty</div>
+                <div>
+                  <span th:if="${order.orderStatus.name() == 'PLACED'}" class="badge-order-status status-pending">Chờ xác nhận</span>
+                  <span th:if="${order.orderStatus.name() == 'CONFIRMED'}" class="badge-order-status status-processing">Đã xác nhận</span>
+                  <span th:if="${order.orderStatus.name() == 'DELIVERING'}" class="badge-order-status status-shipping">Đang giao hàng</span>
+                  <span th:if="${order.orderStatus.name() == 'COMPLETED'}" class="badge-order-status status-completed">Đã hoàn thành</span>
+                  <span th:if="${order.orderStatus.name() == 'CANCELLED'}" class="badge-order-status status-cancelled">Đã hủy</span>
                 </div>
-                <div style="font-size: 0.88rem; font-weight: 600; color: var(--color-text-main);">1.850.000đ x 1</div>
               </div>
-            </div>
 
-            <div class="order-card-footer">
-              <div style="font-size: 0.9rem;">
-                Tổng tiền: <span style="font-size: 1.15rem; font-weight: 700; color: var(--color-accent); margin-left: 6px;">1.850.000đ</span>
+              <div class="order-card-body">
+                <div th:each="detail : ${order.orderDetails}" class="checkout-summary-item" style="padding: 10px 0; border-bottom: 1px solid var(--color-border-light);">
+                  <div class="checkout-summary-thumb">
+                    <img th:src="${detail.product != null and detail.product.imageUrl != null and !detail.product.imageUrl.isEmpty() ? detail.product.imageUrl : 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=300&auto=format&fit=crop'}"
+                         th:alt="${detail.product != null ? detail.product.name : 'Hoa tươi'}">
+                  </div>
+                  <div style="flex: 1; padding: 0 12px;">
+                    <div class="checkout-summary-name" th:text="${detail.product != null ? detail.product.name : 'Sản phẩm hoa'}">Tên mẫu hoa</div>
+                    <div th:if="${detail.cardMessage != null and !detail.cardMessage.isBlank()}" class="checkout-summary-meta" style="color: var(--color-primary); font-style: italic;">
+                      💌 Thiệp chúc: <span th:text="${detail.cardMessage}">Lời chúc mừng sinh nhật</span>
+                    </div>
+                  </div>
+                  <div style="font-size: 0.88rem; font-weight: 600; color: var(--color-text-main); text-align: right;">
+                    <span th:text="${#numbers.formatDecimal(detail.price, 0, 'COMMA', 0, 'POINT')} + 'đ'">0đ</span>
+                    <span style="color: var(--color-text-muted); font-weight: 400;" th:text="' x ' + ${detail.quantity}"> x 1</span>
+                  </div>
+                </div>
+
+                <!-- Recipient & Payment info line -->
+                <div style="margin-top: 12px; padding-top: 10px; font-size: 0.82rem; color: var(--color-text-muted); line-height: 1.6;">
+                  <div>Người nhận: <strong style="color: var(--color-text-main);" th:text="${order.recipientName}">Nguyễn Văn An</strong> - SĐT: <strong style="color: var(--color-text-main);" th:text="${order.recipientPhone}">0909123456</strong></div>
+                  <div>Địa chỉ giao: <span th:text="${order.recipientAddress}">704/19 Nguyễn Đình Chiểu, Q3, TP.HCM</span></div>
+                  <div>Thanh toán: <strong style="color: var(--color-text-main);" th:text="${order.paymentMethod != null ? order.paymentMethod.displayName : 'COD'}">COD</strong></div>
+                  <div th:if="${order.note != null and !order.note.isBlank()}" style="font-style: italic;">Ghi chú: <span th:text="${order.note}"></span></div>
+                </div>
               </div>
-              <div>
-                <a th:href="@{/cart}" href="/cart" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.82rem;">Đặt Lại Đơn Này</a>
+
+              <div class="order-card-footer">
+                <div style="font-size: 0.9rem;">
+                  Tổng thanh toán: <span style="font-size: 1.15rem; font-weight: 700; color: var(--color-accent); margin-left: 6px;" th:text="${#numbers.formatDecimal(order.totalAmount, 0, 'COMMA', 0, 'POINT')} + 'đ'">0đ</span>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                  <a th:if="${order.orderStatus.name() == 'PLACED' and order.paymentMethod.name() != 'COD'}"
+                     th:href="@{/order-success(orderCode=${order.orderCode})}"
+                     class="btn btn-primary"
+                     style="padding: 6px 14px; font-size: 0.82rem;">Thanh Toán QR</a>
+                  <a th:href="@{/products}" class="btn btn-outline" style="padding: 6px 14px; font-size: 0.82rem;">Đặt Lại Mẫu Hoa</a>
+                </div>
               </div>
             </div>
           </div>

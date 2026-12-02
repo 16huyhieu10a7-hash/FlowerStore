@@ -4,98 +4,104 @@
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{admin/layout}">
 <head>
-  <title>Thêm / Sửa Tài Khoản - Vườn Hoa Tươi Admin</title>
+  <title>Cấu Hình Tài Khoản - Vườn Hoa Tươi Admin</title>
 </head>
 <body>
   <div layout:fragment="content">
-<div class="admin-content">
-        <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Đã cập nhật thông tin tài khoản!'); window.location.href=\'/admin/accounts\';">
-          <div class="page-header-row">
-            <div class="page-header-text">
-              <h2>Cấu Hình Tài Khoản Người Dùng</h2>
-              <p>Tạo mới hoặc chỉnh sửa thông tin đăng nhập và vai trò quản trị.</p>
+    <div class="admin-content">
+      <form th:action="@{/admin/accounts/save}" method="POST">
+        <input type="hidden" name="id" th:value="${user.id}">
+
+        <div class="page-header-row">
+          <div class="page-header-text">
+            <h2 th:text="${user.id != null ? 'Cập Nhật Tài Khoản #' + user.id : 'Thêm Mới Tài Khoản'}">Cấu Hình Tài Khoản</h2>
+            <p>Tạo mới hoặc chỉnh sửa thông tin đăng nhập và phân quyền hệ thống.</p>
+          </div>
+          <div style="display:flex; gap:12px;">
+            <a th:href="@{/admin/accounts}" class="btn btn-outline">Hủy Bỏ</a>
+            <button type="submit" class="btn btn-primary">Lưu Tài Khoản</button>
+          </div>
+        </div>
+
+        <!-- Flash message -->
+        <div th:if="${message != null}"
+             class="alert"
+             th:classappend="${messageType == 'success'} ? 'alert-success' : 'alert-danger'"
+             style="padding:12px 18px; margin-bottom:20px; border-radius:4px; font-weight:500;"
+             th:styleappend="${messageType == 'success'} ? 'background:#eafaf1; color:#27ae60; border:1px solid #a9dfbf;' : 'background:#fdedec; color:#c0392b; border:1px solid #f5b7b1;'"
+             th:text="${message}"></div>
+
+        <div class="form-grid-2" style="grid-template-columns: 1fr 340px;">
+          
+          <div class="card-block">
+            <h3 class="card-title" style="margin-bottom:20px;">Thông Tin Cá Nhân & Đăng Nhập</h3>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">Họ Và Tên <span style="color:red;">*</span></label>
+                <input type="text" name="fullName" class="form-control" th:value="${user.fullName}" placeholder="Nguyễn Văn A" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Số Điện Thoại</label>
+                <input type="tel" name="phone" class="form-control" th:value="${user.phone}" placeholder="0909123456">
+              </div>
             </div>
-            <div style="display:flex; gap:12px;">
-              <a th:href="@{/admin/accounts}" href="/admin/accounts" class="btn btn-outline">Hủy Bỏ</a>
-              <button type="submit" class="btn btn-primary">Lưu Tài Khoản</button>
+
+            <div class="form-group">
+              <label class="form-label">Địa Chỉ Email <span style="color:red;">*</span></label>
+              <input type="email" name="email" class="form-control" th:value="${user.email}" placeholder="example@flowerstore.vn" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Mật Khẩu <span th:if="${user.id == null}" style="color:red;">*</span></label>
+              <input type="password" name="newPassword" class="form-control"
+                     th:placeholder="${user.id != null ? 'Để trống nếu giữ nguyên mật khẩu cũ' : 'Nhập mật khẩu (tối thiểu 6 ký tự)'}"
+                     th:required="${user.id == null}">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Địa Chỉ Giao / Nhận Hoa</label>
+              <textarea name="address" class="form-control" rows="3" placeholder="Địa chỉ thường trú hoặc văn phòng công ty..." th:text="${user.address}"></textarea>
             </div>
           </div>
 
-          <div class="form-grid-2" style="grid-template-columns: 1fr 320px;">
-            
+          <div style="display:flex; flex-direction:column; gap:24px;">
             <div class="card-block">
-              <h3 class="card-title" style="margin-bottom:20px;">Thông Tin Cá Nhân & Đăng Nhập</h3>
-
-              <div class="form-grid-2">
-                <div class="form-group">
-                  <label class="form-label">Họ Và Tên <span style="color:red;">*</span></label>
-                  <input type="text" class="form-control" value="Trần Tuấn Anh" required>
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label">Số Điện Thoại <span style="color:red;">*</span></label>
-                  <input type="tel" class="form-control" value="0903 111 222" required>
-                </div>
-              </div>
+              <h3 class="card-title" style="margin-bottom:16px;">Phân Quyền & Trạng Thái</h3>
 
               <div class="form-group">
-                <label class="form-label">Địa Chỉ Email <span style="color:red;">*</span></label>
-                <input type="email" class="form-control" value="tuananh.florist@vuonhoatuoi.vn" required>
+                <label class="form-label">Vai Trò Hệ Thống <span style="color:red;">*</span></label>
+                <select name="role" class="form-control">
+                  <option value="USER" th:selected="${user.role != null and user.role.name() == 'USER'}">Khách Hàng (User)</option>
+                  <option value="ADMIN" th:selected="${user.role != null and user.role.name() == 'ADMIN'}">Quản Trị Viên (Super Admin)</option>
+                </select>
+                <small style="color:#777; font-size:0.75rem; margin-top:4px; display:block;">
+                  Admin có toàn quyền quản trị sản phẩm, danh mục, đơn hàng và tài khoản.
+                </small>
               </div>
 
-              <div class="form-grid-2">
-                <div class="form-group">
-                  <label class="form-label">Mật Khẩu Mới</label>
-                  <input type="password" class="form-control" placeholder="Để trống nếu không đổi">
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label">Xác Nhận Mật Khẩu</label>
-                  <input type="password" class="form-control" placeholder="Nhập lại mật khẩu">
-                </div>
+              <div class="form-group" style="margin-top:16px;">
+                <label class="form-label">Trạng Thái Tài Khoản <span style="color:red;">*</span></label>
+                <select name="active" class="form-control">
+                  <option value="true" th:selected="${user.active == null or user.active == true}">Đang Hoạt Động (Active)</option>
+                  <option value="false" th:selected="${user.active == false}">Tạm Khóa (Locked)</option>
+                </select>
+                <small style="color:#777; font-size:0.75rem; margin-top:4px; display:block;">
+                  Tài khoản bị khóa sẽ không thể đăng nhập vào hệ thống.
+                </small>
               </div>
 
-              <div class="form-group">
-                <label class="form-label">Ghi Chú Về Tài Khoản</label>
-                <textarea class="form-control" rows="3" placeholder="Ghi chú công việc, chi nhánh phụ trách...">Nhân viên florist phụ trách cắm bó hoa Tulip và hoa khai trương tại Showroom Quận 3.</textarea>
-              </div>
-            </div>
-
-            <div style="display:flex; flex-direction:column; gap:24px;">
-              <div class="card-block">
-                <h3 class="card-title" style="margin-bottom:16px;">Ảnh Đại Diện</h3>
-                <div style="text-align:center;">
-                  <img id="user-avatar-preview" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop" style="width:100px; height:100px; border-radius:50%; object-fit:cover; border:3px solid var(--color-primary-light); margin-bottom:12px;" alt="Avatar">
-                  <input type="file" class="form-control image-upload-input" data-preview-target="user-avatar-preview">
-                </div>
-              </div>
-
-              <div class="card-block">
-                <h3 class="card-title" style="margin-bottom:16px;">Phân Quyền Vai Trò</h3>
-
-                <div class="form-group">
-                  <label class="form-label">Vai Trò Hệ Thống</label>
-                  <select class="form-control">
-                    <option value="staff" selected>Nhân Viên Tiệm Hoa (Florist)</option>
-                    <option value="admin">Quản Trị Viên (Super Admin)</option>
-                    <option value="shipper">Nhân Viên Giao Hỏa Tốc</option>
-                    <option value="customer">Khách Hàng Thường</option>
-                  </select>
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label">Trạng Thái Tài Khoản</label>
-                  <select class="form-control">
-                    <option value="active" selected>Đang Hoạt Động</option>
-                    <option value="locked">Tạm Khóa (Banned)</option>
-                  </select>
-                </div>
+              <div th:if="${user.id != null}" style="margin-top:20px; padding-top:16px; border-top:1px solid #eee; font-size:0.82rem; color:#666;">
+                <div>Tích lũy chi tiêu: <strong style="color:var(--color-primary-dark);" th:text="${user.totalSpent != null ? #numbers.formatDecimal(user.totalSpent, 0, 'COMMA', 0, 'POINT') + '₫' : '0₫'}">0₫</strong></div>
+                <div style="margin-top:4px;">Ngày tạo: <span th:text="${user.createdAt != null ? #temporals.format(user.createdAt, 'dd/MM/yyyy HH:mm') : '--'}"></span></div>
               </div>
             </div>
-
           </div>
-        </form>
-      </div>
+
+        </div>
+      </form>
+    </div>
   </div>
 </body>
 </html>

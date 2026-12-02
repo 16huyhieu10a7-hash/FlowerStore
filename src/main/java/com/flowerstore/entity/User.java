@@ -20,7 +20,6 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 public class User {
 
     @Id
@@ -55,24 +54,20 @@ public class User {
     private String address;
 
     @Column(name = "total_spent", nullable = false, precision = 18, scale = 2)
-    @Builder.Default
     private BigDecimal totalSpent = BigDecimal.ZERO;
 
     @NotNull(message = "Role không được để trống")
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
-    @Builder.Default
     private Role role = Role.USER;
 
     @Column(name = "is_active", nullable = false)
-    @Builder.Default
     private Boolean active = true;
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
     @OneToMany(mappedBy = "user")
-    @Builder.Default
     private List<Order> orders = new ArrayList<>();
 
     @PrePersist

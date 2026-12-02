@@ -13,11 +13,13 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
+
 @Service
-@RequiredArgsConstructor
 public class CategoryServiceImpl implements CategoryService {
 
-    private final CategoryRepository categoryRepository;
+    @Autowired
+    private CategoryRepository categoryRepository;
 
     @Override
     public Page<Category> findAll(int page, int size) {
@@ -33,6 +35,11 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public Optional<Category> findById(Integer id) {
         return categoryRepository.findById(id);
+    }
+
+    @Override
+    public Optional<Category> findBySlug(String slug) {
+        return categoryRepository.findBySlug(slug);
     }
 
     @Override

@@ -12,7 +12,6 @@ import java.math.BigDecimal;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 public class OrderDetail {
 
     @Id
@@ -58,7 +57,6 @@ public class OrderDetail {
     @NotNull(message = "Số lượng không được để trống")
     @Min(value = 1, message = "Số lượng tối thiểu là 1")
     @Column(nullable = false)
-    @Builder.Default
     private Integer quantity = 1;
 
     @Size(max = 500, message = "Lời chúc tối đa 500 ký tự")

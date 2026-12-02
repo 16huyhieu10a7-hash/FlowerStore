@@ -8,29 +8,43 @@
 </head>
 <body>
   <div layout:fragment="content">
-<!-- ================= BREADCRUMB ================= -->
-  <div class="breadcrumb-bar">
+  <!-- ================= BREADCRUMB ================= -->
+  <div class="breadcrumb-wrap">
     <div class="container">
       <ul class="breadcrumb-list">
-        <li class="breadcrumb-item"><a th:href="@{/}" href="/">Trang chủ</a></li>
+        <li><a th:href="@{/}" href="/">Trang chủ</a></li>
         <li class="breadcrumb-separator">/</li>
-        <li class="breadcrumb-item active">Giỏ hàng của bạn</li>
+        <li style="color: var(--color-text-main); font-weight: 500;">Giỏ hàng của bạn</li>
       </ul>
     </div>
   </div>
 
   <!-- ================= CART CONTENT ================= -->
-  <main class="cart-section">
+  <main class="cart-section" style="padding: 40px 0 60px 0;">
     <div class="container">
       
+      <!-- Thông báo flash -->
+      <div th:if="${message}" style="padding: 12px 16px; background: #E8F8F0; color: #1B8755; border: 1px solid #C4EED8; border-radius: 6px; margin-bottom: 24px; font-size: 0.92rem;" th:text="${message}"></div>
+
       <div style="margin-bottom: 28px;">
         <h1 style="font-family: var(--font-heading); font-size: 2rem; color: var(--color-text-main); font-weight: 600;">Giỏ Hàng Của Bạn</h1>
-        <p style="font-size: 0.92rem; color: var(--color-text-muted); margin-top: 4px;">Bạn đang có <strong>3 sản phẩm</strong> trong giỏ hàng</p>
+        <p style="font-size: 0.92rem; color: var(--color-text-muted); margin-top: 4px;">
+          Bạn đang có <strong th:text="${count} + ' mẫu hoa'">0 mẫu hoa</strong> trong giỏ hàng
+        </p>
       </div>
 
-      <div class="cart-layout">
+      <!-- Trạng thái giỏ hàng trống -->
+      <div th:if="${#lists.isEmpty(items)}" style="text-align: center; padding: 60px 20px; background: #fff; border-radius: 8px; border: 1px solid var(--color-border); margin-bottom: 40px;">
+        <svg style="width: 72px; height: 72px; color: #ccc; margin-bottom: 16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        <h2 style="font-size: 1.35rem; font-weight: 600; margin-bottom: 8px; color: var(--color-text-main);">Giỏ hàng của bạn đang trống</h2>
+        <p style="color: var(--color-text-muted); margin-bottom: 24px;">Hãy dạo quanh cửa hàng và chọn những bó hoa tươi thắm nhất dành tặng những người thân thương!</p>
+        <a th:href="@{/products}" class="btn btn-primary" style="padding: 12px 28px; text-decoration: none;">Khám Phá Các Mẫu Hoa Tươi Ngay</a>
+      </div>
+
+      <!-- Bố cục giỏ hàng khi có sản phẩm -->
+      <div class="cart-layout" th:if="${!#lists.isEmpty(items)}">
         
-        <!-- Left: Cart Items Table -->
+        <!-- Cột Trái: Bảng danh sách hoa trong giỏ -->
         <div class="cart-main-content">
           <div class="cart-table-wrap">
             <table class="cart-table">
@@ -44,183 +58,111 @@
                 </tr>
               </thead>
               <tbody>
-                
-                <!-- Cart Item 1 -->
-                <tr>
+                <tr th:each="item : ${items}">
                   <td>
                     <div class="cart-item-flex">
                       <div class="cart-item-thumb">
-                        <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=300&auto=format&fit=crop" alt="Bó Hoa Tulip White July">
+                        <img th:src="${item.product.imageUrl}" th:alt="${item.product.name}">
                       </div>
                       <div>
-                        <a th:href="@{/product-detail}" href="/product-detail" class="cart-item-title">Bó Hoa Tulip White July - Trắng Tinh Khôi</a>
-                        <div class="cart-item-meta">Size: Tiêu chuẩn | Kèm thiệp chúc mừng</div>
+                        <a th:href="@{/products/{id}(id=${item.product.id})}" class="cart-item-title" th:text="${item.product.name}">Tên Mẫu Hoa</a>
+                        <div class="cart-item-meta" th:if="${item.cardMessage != null and !item.cardMessage.isBlank()}">
+                          <span style="color: var(--color-primary-dark); font-weight: 500;">✉ Thiệp: </span>
+                          <span th:text="${item.cardMessage}">Lời chúc thiệp</span>
+                        </div>
                       </div>
                     </div>
                   </td>
                   <td>
-                    <span style="font-weight: 500; color: var(--color-text-main);">850.000đ</span>
+                    <span style="font-weight: 500; color: var(--color-text-main);"
+                          th:text="${#numbers.formatDecimal(item.product.price, 0, 'POINT', 0, 'COMMA')} + '₫'">650.000₫</span>
                   </td>
                   <td>
-                    <div class="qty-selector" style="transform: scale(0.9); transform-origin: left center;">
-                      <button type="button" class="qty-btn" aria-label="Giảm số lượng">-</button>
-                      <input type="text" value="1" class="qty-input" readonly>
-                      <button type="button" class="qty-btn" aria-label="Tăng số lượng">+</button>
-                    </div>
+                    <form th:action="@{/cart/update}" method="POST" style="display: inline-flex; align-items: center; gap: 4px;">
+                      <input type="hidden" name="productId" th:value="${item.product.id}">
+                      <div class="qty-selector" style="transform: scale(0.9); transform-origin: left center;">
+                        <button type="button" class="qty-btn" aria-label="Giảm"
+                                onclick="const input = this.nextElementSibling; if(parseInt(input.value) > 1){ input.value = parseInt(input.value) - 1; this.form.submit(); }">-</button>
+                        <input type="text" name="quantity" th:value="${item.quantity}" class="qty-input" readonly>
+                        <button type="button" class="qty-btn" aria-label="Tăng"
+                                onclick="const input = this.previousElementSibling; input.value = parseInt(input.value) + 1; this.form.submit();">+</button>
+                      </div>
+                    </form>
                   </td>
                   <td>
-                    <span style="font-weight: 700; color: var(--color-primary-dark);">850.000đ</span>
+                    <span style="font-weight: 700; color: var(--color-primary-dark);"
+                          th:text="${#numbers.formatDecimal(item.amount, 0, 'POINT', 0, 'COMMA')} + '₫'">650.000₫</span>
                   </td>
                   <td style="text-align: center;">
-                    <button class="btn-remove-item" title="Xóa sản phẩm khỏi giỏ hàng">
+                    <a th:href="@{/cart/remove/{id}(id=${item.product.id})}" class="btn-remove-item" title="Xóa mẫu hoa khỏi giỏ"
+                       onclick="return confirm('Bạn có chắc muốn xóa mẫu hoa này khỏi giỏ hàng?');"
+                       style="display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: #888;">
                       <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                    </button>
+                    </a>
                   </td>
                 </tr>
-
-                <!-- Cart Item 2 -->
-                <tr>
-                  <td>
-                    <div class="cart-item-flex">
-                      <div class="cart-item-thumb">
-                        <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?q=80&w=300&auto=format&fit=crop" alt="Lẵng Hoa Hướng Dương Bright Day">
-                      </div>
-                      <div>
-                        <a th:href="@{/product-detail}" href="/product-detail" class="cart-item-title">Lẵng Hoa Hướng Dương Bright Day</a>
-                        <div class="cart-item-meta">Size: Lớn (+150K) | Ruy băng vàng satin</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td>
-                    <span style="font-weight: 500; color: var(--color-text-main);">1.100.000đ</span>
-                  </td>
-                  <td>
-                    <div class="qty-selector" style="transform: scale(0.9); transform-origin: left center;">
-                      <button type="button" class="qty-btn" aria-label="Giảm số lượng">-</button>
-                      <input type="text" value="1" class="qty-input" readonly>
-                      <button type="button" class="qty-btn" aria-label="Tăng số lượng">+</button>
-                    </div>
-                  </td>
-                  <td>
-                    <span style="font-weight: 700; color: var(--color-primary-dark);">1.100.000đ</span>
-                  </td>
-                  <td style="text-align: center;">
-                    <button class="btn-remove-item" title="Xóa sản phẩm khỏi giỏ hàng">
-                      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                    </button>
-                  </td>
-                </tr>
-
-                <!-- Cart Item 3 -->
-                <tr>
-                  <td>
-                    <div class="cart-item-flex">
-                      <div class="cart-item-thumb">
-                        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=300&auto=format&fit=crop" alt="Hộp Hoa Hồng Ecuador Velvet Red">
-                      </div>
-                      <div>
-                        <a th:href="@{/product-detail}" href="/product-detail" class="cart-item-title">Hộp Hoa Hồng Ecuador Velvet Red</a>
-                        <div class="cart-item-meta">Size: Tiêu chuẩn | Hộp quà đen cao cấp</div>
-                      </div>
-                    </div>
-                  </td>
-                  <td>
-                    <span style="font-weight: 500; color: var(--color-text-main);">680.000đ</span>
-                  </td>
-                  <td>
-                    <div class="qty-selector" style="transform: scale(0.9); transform-origin: left center;">
-                      <button type="button" class="qty-btn" aria-label="Giảm số lượng">-</button>
-                      <input type="text" value="2" class="qty-input" readonly>
-                      <button type="button" class="qty-btn" aria-label="Tăng số lượng">+</button>
-                    </div>
-                  </td>
-                  <td>
-                    <span style="font-weight: 700; color: var(--color-primary-dark);">1.360.000đ</span>
-                  </td>
-                  <td style="text-align: center;">
-                    <button class="btn-remove-item" title="Xóa sản phẩm khỏi giỏ hàng">
-                      <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                    </button>
-                  </td>
-                </tr>
-
               </tbody>
             </table>
           </div>
 
           <!-- Bottom Actions -->
           <div class="cart-bottom-actions">
-            <a th:href="@{/products}" href="/products" class="btn btn-outline" style="font-size: 0.88rem; display: inline-flex; align-items: center; gap: 8px;">
+            <a th:href="@{/products}" href="/products" class="btn btn-outline" style="font-size: 0.88rem; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
               <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-              Tiếp Tục Mua Hàng
+              Tiếp Tục Chọn Hoa
             </a>
             <div style="display: flex; gap: 10px;">
-              <button type="button" class="btn btn-outline" style="font-size: 0.88rem;">Cập Nhật Giỏ Hàng</button>
-              <button type="button" class="btn" style="background-color: transparent; color: var(--color-accent); border: 1px solid var(--color-border); font-size: 0.88rem;">Xóa Tất Cả</button>
+              <a th:href="@{/cart/clear}" class="btn" onclick="return confirm('Bạn có chắc muốn xóa tất cả sản phẩm khỏi giỏ hàng?');"
+                 style="background-color: transparent; color: #c94a4a; border: 1px solid #f2c0c0; font-size: 0.88rem; text-decoration: none; padding: 8px 16px; border-radius: 4px;">
+                Xóa Toàn Bộ Giỏ
+              </a>
             </div>
-          </div>
-
-          <!-- Order Note -->
-          <div style="margin-top: 28px; background-color: #FFFFFF; padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
-            <label for="cart-note" style="display: block; font-size: 0.9rem; font-weight: 600; color: var(--color-text-main); margin-bottom: 8px;">
-              Ghi chú cho cửa hàng (Ví dụ: Thời gian giao hoa mong muốn, lời chúc thiệp...):
-            </label>
-            <textarea id="cart-note" rows="3" class="form-input" style="height: auto; padding: 12px;" placeholder="Nhập ghi chú hoặc yêu cầu đặc biệt của bạn tại đây..."></textarea>
           </div>
         </div>
 
-        <!-- Right: Order Summary Card -->
+        <!-- Cột Phải: Thẻ Tóm Tắt Đơn Hàng -->
         <div class="cart-sidebar">
           <div class="cart-summary-card">
             <h2 class="summary-title">Tóm Tắt Đơn Hàng</h2>
 
             <div class="summary-row">
-              <span>Tạm tính (4 món):</span>
-              <span style="font-weight: 600; color: var(--color-text-main);">3.310.000đ</span>
-            </div>
-
-            <div class="summary-row" style="color: var(--color-primary-dark);">
-              <span>Giảm giá (Mã: <strong>VUONHOATUOI10</strong>):</span>
-              <span style="font-weight: 600;">-100.000đ</span>
+              <span>Tạm tính (<span th:text="${count}">0</span> món):</span>
+              <span style="font-weight: 600; color: var(--color-text-main);"
+                    th:text="${#numbers.formatDecimal(total, 0, 'POINT', 0, 'COMMA')} + '₫'">0₫</span>
             </div>
 
             <div class="summary-row">
               <span>Phí vận chuyển:</span>
-              <span style="font-weight: 500; color: var(--color-primary);">Miễn phí (Nội thành)</span>
-            </div>
-
-            <div class="coupon-box">
-              <input type="text" class="coupon-input" value="VUONHOATUOI10" placeholder="Mã giảm giá...">
-              <button type="button" class="btn btn-primary" style="padding: 0 16px; font-size: 0.85rem; white-space: nowrap;">Áp Dụng</button>
+              <span style="font-weight: 500; color: var(--color-primary-dark);">Miễn phí (Nội thành TP.HCM)</span>
             </div>
 
             <div class="summary-row total">
               <span>Tổng thanh toán:</span>
               <div style="text-align: right;">
-                <div class="total-price">3.210.000đ</div>
-                <div style="font-size: 0.75rem; font-weight: 400; color: var(--color-text-muted); margin-top: 2px;">(Đã bao gồm VAT & Miễn phí giao hoa)</div>
+                <div class="total-price" th:text="${#numbers.formatDecimal(total, 0, 'POINT', 0, 'COMMA')} + '₫'">0₫</div>
+                <div style="font-size: 0.75rem; font-weight: 400; color: var(--color-text-muted); margin-top: 2px;">(Đã bao gồm VAT & Miễn phí giao hỏa tốc)</div>
               </div>
             </div>
 
             <div style="margin-top: 24px;">
-              <a th:href="@{/checkout}" href="/checkout" class="btn btn-accent btn-full" style="padding: 14px; font-size: 1.05rem; display: flex; align-items: center; justify-content: center; gap: 8px;">
-                <span>TIẾN HÀNH THANH TOÁN</span>
+              <a th:href="@{/checkout}" class="btn btn-accent btn-full" style="padding: 14px; font-size: 1.05rem; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;">
+                <span>TIẾN HÀNH ĐẶT HÀNG</span>
                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
               </a>
             </div>
 
             <div class="cart-trust-notes">
               <div class="cart-trust-note-item">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16" style="color: var(--color-primary); flex-shrink: 0;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                <span>Freeship hỏa tốc nội thành TP.HCM</span>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16" style="color: var(--color-primary-dark); flex-shrink: 0;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                <span>Giao hỏa tốc 60-90 phút tại TP.HCM</span>
               </div>
               <div class="cart-trust-note-item">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16" style="color: var(--color-primary); flex-shrink: 0;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                <span>Tặng kèm thiệp mừng / banner cao cấp</span>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16" style="color: var(--color-primary-dark); flex-shrink: 0;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                <span>Tặng kèm thiệp chúc mừng & in nội dung riêng</span>
               </div>
               <div class="cart-trust-note-item">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16" style="color: var(--color-primary); flex-shrink: 0;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                <span>Chụp hình sản phẩm thực tế duyệt trước khi giao</span>
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16" style="color: var(--color-primary-dark); flex-shrink: 0;"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                <span>Gửi ảnh chụp duyệt hoa trước khi giao</span>
               </div>
             </div>
 
@@ -232,7 +174,6 @@
     </div>
   </main>
 
-  <!-- ================= FOOTER ================= -->
   </div>
 </body>
 </html>

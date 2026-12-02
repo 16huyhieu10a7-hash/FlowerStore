@@ -19,12 +19,14 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.bind.annotation.PathVariable;
 import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
+
 @Controller
 @RequestMapping("/admin/categories")
-@RequiredArgsConstructor
 public class AdminCategoryController {
 
-    private final CategoryService categoryService;
+    @Autowired
+    private CategoryService categoryService;
 
     @GetMapping
     public String list(@RequestParam(defaultValue = "0") int page, Model model) {

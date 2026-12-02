@@ -29,10 +29,10 @@
         <!-- Left Sidebar Navigation -->
         <aside class="account-sidebar">
           <div class="account-user-box">
-            <div class="account-user-avatar">AN</div>
+            <div class="account-user-avatar" th:text="${user != null and user.fullName != null and !user.fullName.isEmpty() ? user.fullName.substring(0, 1).toUpperCase() : 'U'}">U</div>
             <div>
-              <div class="account-user-name">Nguyễn Văn An</div>
-              <span class="account-user-badge">⭐ Thành viên Thân Thiết (1.250 điểm)</span>
+              <div class="account-user-name" th:text="${user != null ? user.fullName : 'Khách hàng'}">Khách hàng</div>
+              <span class="account-user-badge" th:text="'⭐ Chi tiêu: ' + (${user != null and user.totalSpent != null} ? ${#numbers.formatDecimal(user.totalSpent, 0, 'COMMA', 0, 'POINT')} : '0') + ' đ'">⭐ Chi tiêu: 0 đ</span>
             </div>
           </div>
 
@@ -43,13 +43,13 @@
             </a>
             <a th:href="@{/my-orders}" href="/my-orders" class="account-nav-link">
               <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-              <span>Đơn hàng của tôi (2)</span>
+              <span th:text="'Đơn hàng của tôi (' + (${orderCount != null} ? ${orderCount} : 0) + ')'">Đơn hàng của tôi (0)</span>
             </a>
             <a th:href="@{/change-password}" href="/change-password" class="account-nav-link">
               <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
               <span>Đổi mật khẩu</span>
             </a>
-            <a th:href="@{/login}" href="/login" class="account-nav-link" style="color: var(--color-accent); margin-top: 8px;">
+            <a th:href="@{/logout}" href="/logout" class="account-nav-link" style="color: var(--color-accent); margin-top: 8px;" onclick="return confirm('Bạn có chắc muốn đăng xuất?')">
               <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
               <span>Đăng xuất</span>
             </a>
@@ -60,48 +60,37 @@
         <section class="account-content-card">
           <h1 class="account-content-title">Hồ Sơ Cá Nhân</h1>
 
-          <form action="#" method="POST" onsubmit="alert('Đã cập nhật thông tin tài khoản thành công!'); return false;">
+          <div th:if="${message != null}" class="alert alert-success" style="padding: 12px 18px; margin-bottom: 20px; background: #eafaf1; color: #27ae60; border: 1px solid #a9dfbf; border-radius: var(--radius-sm); font-weight: 500;" th:text="${message}"></div>
+          <div th:if="${error != null}" class="alert alert-error" style="padding: 12px 18px; margin-bottom: 20px; background: #fdedec; color: #c0392b; border: 1px solid #f5b7b1; border-radius: var(--radius-sm); font-weight: 500;" th:text="${error}"></div>
+
+          <form th:action="@{/profile}" method="POST">
             
             <div class="form-row-2">
               <div class="form-group">
                 <label for="profile-fullname" class="form-label">Họ và tên <span class="required">*</span></label>
-                <input type="text" id="profile-fullname" class="form-input" value="Nguyễn Văn An" required>
+                <input type="text" id="profile-fullname" name="fullName" class="form-input" th:value="${user != null ? user.fullName : ''}" required>
               </div>
               <div class="form-group">
-                <label for="profile-phone" class="form-label">Số điện thoại <span class="required">*</span></label>
-                <input type="tel" id="profile-phone" class="form-input" value="0909123456" required>
+                <label for="profile-phone" class="form-label">Số điện thoại</label>
+                <input type="tel" id="profile-phone" name="phone" class="form-input" th:value="${user != null ? user.phone : ''}" placeholder="0909123456">
               </div>
             </div>
 
             <div class="form-row-2">
               <div class="form-group">
-                <label for="profile-email" class="form-label">Địa chỉ Email <span class="required">*</span></label>
-                <input type="email" id="profile-email" class="form-input" value="nguyenvanan@gmail.com" required>
+                <label for="profile-email" class="form-label">Địa chỉ Email</label>
+                <input type="email" id="profile-email" class="form-input" th:value="${user != null ? user.email : ''}" readonly style="background-color: #f7f7f7; cursor: not-allowed; color: #666;">
+                <small style="color: var(--color-text-muted); font-size: 0.78rem;">Email dùng để đăng nhập và nhận thông tin xác nhận đơn hàng.</small>
               </div>
               <div class="form-group">
-                <label for="profile-dob" class="form-label">Ngày sinh</label>
-                <input type="date" id="profile-dob" class="form-input" value="1995-08-15">
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Giới tính</label>
-              <div style="display: flex; gap: 20px; margin-top: 6px;">
-                <label class="checkbox-label">
-                  <input type="radio" name="gender" value="male" checked> Nam
-                </label>
-                <label class="checkbox-label">
-                  <input type="radio" name="gender" value="female"> Nữ
-                </label>
-                <label class="checkbox-label">
-                  <input type="radio" name="gender" value="other"> Khác
-                </label>
+                <label for="profile-role" class="form-label">Vai trò tài khoản</label>
+                <input type="text" id="profile-role" class="form-input" th:value="${user != null and user.role != null ? (user.role.name() == 'ADMIN' ? 'Quản trị viên (Admin)' : 'Khách hàng thành viên') : 'Khách hàng'}" readonly style="background-color: #f7f7f7; cursor: not-allowed; color: #666;">
               </div>
             </div>
 
             <div class="form-group">
               <label for="profile-address" class="form-label">Địa chỉ nhận hoa mặc định</label>
-              <input type="text" id="profile-address" class="form-input" value="704/19 Nguyễn Đình Chiểu, Phường 1, Quận 3, TP. Hồ Chí Minh">
+              <input type="text" id="profile-address" name="address" class="form-input" th:value="${user != null ? user.address : ''}" placeholder="Số nhà, tên đường, phường/xã, quận/huyện...">
             </div>
 
             <div style="margin-top: 24px;">

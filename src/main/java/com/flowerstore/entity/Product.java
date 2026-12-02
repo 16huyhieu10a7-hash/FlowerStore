@@ -15,7 +15,6 @@ import java.util.List;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 public class Product {
 
     @Id
@@ -85,14 +84,12 @@ public class Product {
     private String composition;
 
     @Column(name = "is_active", nullable = false)
-    @Builder.Default
     private Boolean active = true;
 
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
     @OneToMany(mappedBy = "product")
-    @Builder.Default
     private List<OrderDetail> orderDetails = new ArrayList<>();
 
     @PrePersist

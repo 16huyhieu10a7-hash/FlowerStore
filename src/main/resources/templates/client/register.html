@@ -28,13 +28,14 @@
           <h1 class="auth-title">Tạo Tài Khoản Mới</h1>
         </div>
 
-        <form th:action="@{/login}" action="/login" method="GET">
+        <form th:action="@{/register}" th:object="${user}" method="POST">
           <!-- Họ và tên -->
           <div class="form-group">
             <label class="form-label" for="reg-fullname">Họ và tên của bạn <span class="required">*</span></label>
             <div class="input-wrap">
-              <input type="text" id="reg-fullname" class="form-input" placeholder="Ví dụ: Nguyễn Văn An" value="Nguyễn Hoàng Nam" required>
+              <input type="text" id="reg-fullname" th:field="*{fullName}" class="form-input" placeholder="Ví dụ: Nguyễn Văn An" required>
             </div>
+            <span th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}" style="color:#D32F2F; font-size:0.8rem; margin-top:4px; display:block;"></span>
           </div>
 
           <!-- Số điện thoại & Email -->
@@ -42,15 +43,17 @@
             <div class="form-group">
               <label class="form-label" for="reg-phone">Số điện thoại <span class="required">*</span></label>
               <div class="input-wrap">
-                <input type="tel" id="reg-phone" class="form-input" placeholder="090xxxxxxx" value="0912345678" required>
+                <input type="tel" id="reg-phone" th:field="*{phone}" class="form-input" placeholder="090xxxxxxx" required>
               </div>
+              <span th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}" style="color:#D32F2F; font-size:0.8rem; margin-top:4px; display:block;"></span>
             </div>
 
             <div class="form-group">
               <label class="form-label" for="reg-email">Địa chỉ Email <span class="required">*</span></label>
               <div class="input-wrap">
-                <input type="email" id="reg-email" class="form-input" placeholder="email@domain.com" value="hoangnam@gmail.com" required>
+                <input type="email" id="reg-email" th:field="*{email}" class="form-input" placeholder="email@domain.com" required>
               </div>
+              <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color:#D32F2F; font-size:0.8rem; margin-top:4px; display:block;"></span>
             </div>
           </div>
 
@@ -59,14 +62,15 @@
             <div class="form-group">
               <label class="form-label" for="reg-password">Mật khẩu <span class="required">*</span></label>
               <div class="input-wrap">
-                <input type="password" id="reg-password" class="form-input" placeholder="Tối thiểu 6 ký tự" value="12345678" required>
+                <input type="password" id="reg-password" th:field="*{password}" class="form-input" placeholder="Tối thiểu 6 ký tự" required>
               </div>
+              <span th:if="${#fields.hasErrors('password')}" th:errors="*{password}" style="color:#D32F2F; font-size:0.8rem; margin-top:4px; display:block;"></span>
             </div>
 
             <div class="form-group">
               <label class="form-label" for="reg-confirm-password">Xác nhận mật khẩu <span class="required">*</span></label>
               <div class="input-wrap">
-                <input type="password" id="reg-confirm-password" class="form-input" placeholder="Nhập lại mật khẩu" value="12345678" required>
+                <input type="password" id="reg-confirm-password" name="confirmPassword" class="form-input" placeholder="Nhập lại mật khẩu" required>
               </div>
             </div>
           </div>

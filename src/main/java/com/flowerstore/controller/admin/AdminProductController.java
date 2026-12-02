@@ -14,13 +14,16 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
+
 @Controller
 @RequestMapping("/admin/products")
-@RequiredArgsConstructor
 public class AdminProductController {
 
-    private final ProductService productService;
-    private final CategoryService categoryService;
+    @Autowired
+    private ProductService productService;
+    @Autowired
+    private CategoryService categoryService;
 
     @GetMapping
     public String list(@RequestParam(required = false) String keyword,

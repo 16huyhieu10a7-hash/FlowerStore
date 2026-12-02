@@ -31,14 +31,26 @@
 
       <!-- Header Actions -->
       <div class="header-actions">
-        <a th:href="@{/login}" class="action-link" title="Tài khoản">
+        <!-- Khi chua dang nhap -->
+        <a th:if="${currentUser == null}" th:href="@{/login}" class="action-link" title="Đăng nhập">
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
           <span class="hide-mobile">Tài khoản</span>
+        </a>
+
+        <!-- Khi da dang nhap -->
+        <a th:if="${currentUser != null}" th:href="${currentUser.role != null and currentUser.role.name() == 'ADMIN'} ? @{/admin/dashboard} : @{/profile}" class="action-link" th:title="${currentUser.fullName}">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+          <span class="hide-mobile" th:text="${currentUser.fullName}">Tài khoản</span>
+        </a>
+
+        <!-- Nut Dang xuat -->
+        <a th:if="${currentUser != null}" th:href="@{/logout}" class="action-link" title="Đăng xuất" style="color: #c94a4a;" onclick="return confirm('Bạn có chắc muốn đăng xuất?')">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
         </a>
         <a th:href="@{/cart}" class="action-link cart-btn" title="Giỏ hàng">
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
           <span class="hide-mobile">Giỏ hàng</span>
-          <span class="cart-badge">2</span>
+          <span class="cart-badge" th:text="${cartCount != null ? cartCount : 0}">0</span>
         </a>
       </div>
     </div>
